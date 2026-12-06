@@ -537,15 +537,41 @@
                         <span id="cat-upd" class="font-semibold text-slate-700"></span>
                     </p>
                 </div>
+                <div id="cat-chips" class="hidden flex flex-wrap gap-2 mb-8" role="group" aria-label="Divisões do catálogo"></div>
                 <div id="cat-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
             </div>
         </section>
+        <!-- PAGAMENTO ONLINE (Mercado Pago) -->
+        <div id="pay-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/70 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+            <div class="min-h-full flex items-center justify-center p-4">
+                <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl p-6 relative">
+                    <button type="button" id="pay-x" class="absolute top-3 right-4 text-slate-500 hover:text-slate-900 text-2xl leading-none" aria-label="Fechar">&times;</button>
+                    <h3 id="pay-title" class="font-extrabold text-xl text-slate-900 mb-1">Pagar online</h3>
+                    <p class="text-sm text-slate-600 mb-4">Atendemos e instalamos em Ribeirão Preto. Cidades vizinhas têm adicional de deslocamento, calculado pelo CEP. O pagamento é feito no Mercado Pago (cartão em até 12x, Pix ou boleto).</p>
+                    <ul id="pay-list" class="text-sm text-slate-800 border border-slate-200 rounded-xl divide-y divide-slate-100 mb-4"></ul>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="col-span-2 text-sm font-semibold text-slate-700">Nome<input id="pay-nome" autocomplete="name" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2.5 font-normal"></label>
+                        <label class="col-span-2 text-sm font-semibold text-slate-700">WhatsApp (com DDD)<input id="pay-zap" inputmode="tel" autocomplete="tel" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2.5 font-normal"></label>
+                        <label class="text-sm font-semibold text-slate-700">CEP da instalação<input id="pay-cep" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="00000-000" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2.5 font-normal"></label>
+                        <label class="text-sm font-semibold text-slate-700">Número<input id="pay-num" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2.5 font-normal"></label>
+                        <label class="col-span-2 text-sm font-semibold text-slate-700">Complemento (opcional)<input id="pay-comp" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2.5 font-normal"></label>
+                    </div>
+                    <p id="pay-area" class="mt-3 text-sm font-semibold min-h-[1.25rem]" aria-live="polite"></p>
+                    <div id="pay-tot" class="mt-1 text-lg font-extrabold text-slate-900"></div>
+                    <p id="pay-err" class="mt-2 text-sm text-red-600 min-h-[1.25rem]" role="alert"></p>
+                    <button type="button" id="pay-go" class="mt-2 w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold py-3 rounded-xl">Ir para o pagamento</button>
+                </div>
+            </div>
+        </div>
+        <div id="pay-msg" class="hidden fixed top-24 inset-x-4 z-[70] max-w-xl mx-auto bg-white border-2 rounded-xl shadow-2xl p-4 text-sm font-semibold" role="status"></div>
+
         <div id="cat-bar" class="hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-2xl">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 pr-24 sm:pr-56 flex items-center justify-between gap-3">
                 <div class="leading-tight">
                     <div id="cat-cnt" class="font-bold text-slate-900 text-sm sm:text-base"></div>
                     <div id="cat-tot" class="text-xs sm:text-sm text-slate-500"></div>
                 </div>
+                <button id="cat-pay" type="button" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-md">Pagar online</button>
                 <a id="cat-wa" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-slate-950 font-bold text-sm px-4 py-2.5 rounded-xl shadow-md">Enviar pelo WhatsApp</a>
             </div>
         </div>
@@ -1219,7 +1245,7 @@
     (function () {
         // PREENCHA com os dados do Supabase (Project Settings → API). A chave anon é pública por natureza.
         var SB_URL = "https://uczeveakoanjboviggkd.supabase.co", SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjemV2ZWFrb2FuamJvdmlnZ2tkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MDY1MjMsImV4cCI6MjExMDQ4MjUyM30.5UJAqNFr7DzLRmg_uACyaZH0RK6PL26dqEHR51vAQyc";
-        var NUM = "5516991780786", items = [], wa = NUM, sel = new Set();
+        var NUM = "5516991780786", items = [], cats = [], cur = "all", wa = NUM, sel = new Set();
         var $ = function (i) { return document.getElementById(i); };
         var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
         var brl = function (n) { return Number(n).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
@@ -1228,7 +1254,7 @@
         function card(p) {
             var im = p.imgs && p.imgs.length ? p.imgs : [PH], on = sel.has(p.id);
             return '<article data-id="' + esc(p.id) + '" class="bg-white rounded-2xl overflow-hidden shadow-lg border-2 ' + (on ? "border-green-500" : "border-slate-200/90") + ' flex flex-col">' +
-                '<div class="relative"><div class="cat-car flex overflow-x-auto snap-x snap-mandatory">' +
+                '<div class="relative">' + (p.catName ? '<span class="absolute top-3 left-3 z-10 text-[11px] font-bold uppercase tracking-wide px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 shadow-sm">' + esc(p.catName) + '</span>' : "") + '<div class="cat-car flex overflow-x-auto snap-x snap-mandatory">' +
                 im.map(function (s) { return '<img src="' + esc(s) + '" alt="' + esc(p.name) + '" loading="lazy" class="w-full shrink-0 snap-center aspect-[4/3] object-cover">'; }).join("") +
                 "</div>" + (im.length > 1 ? '<button type="button" data-d="-1" aria-label="Foto anterior" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/60 text-white text-xl leading-none">‹</button><button type="button" data-d="1" aria-label="Próxima foto" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/60 text-white text-xl leading-none">›</button>' : "") + "</div>" +
                 '<div class="p-5 flex flex-col gap-2 flex-1"><h3 class="font-extrabold text-lg text-slate-900 leading-snug">' + esc(p.name) + "</h3>" +
@@ -1238,7 +1264,23 @@
         }
 
         function render() {
-            $("cat-grid").innerHTML = items.map(card).join("");
+            var ci = {}; cats.forEach(function (c, k) { ci[c.id] = k; });
+            var shown = (cur === "all" ? items.slice() : items.filter(function (p) { return (p.cat || "none") === cur; }))
+                .sort(function (a, b) { return (ci[a.cat] === undefined ? 999 : ci[a.cat]) - (ci[b.cat] === undefined ? 999 : ci[b.cat]); });
+            var tabs = cats.filter(function (c) { return items.some(function (p) { return p.cat === c.id; }); }).map(function (c) { return [c.id, c.nome]; });
+            if (tabs.length && items.some(function (p) { return !ci.hasOwnProperty(p.cat); })) tabs.push(["none", "Outros"]);
+            $("cat-chips").classList.toggle("hidden", !tabs.length);
+            $("cat-chips").innerHTML = tabs.length ? [["all", "Todos"]].concat(tabs).map(function (t) { var on = cur === t[0]; return '<button type="button" data-cf="' + esc(t[0]) + '" aria-pressed="' + on + '" class="px-4 py-2 rounded-full text-sm font-bold border-2 transition-colors ' + (on ? "bg-blue-600 border-blue-600 text-white" : "bg-white border-slate-300 text-slate-700 hover:border-blue-500") + '">' + esc(t[1]) + "</button>"; }).join("") : "";
+            var blocks = cur === "all" && tabs.length, last = "~", html = "";
+            shown.forEach(function (p) {
+                if (blocks && (p.cat || "none") !== last) {
+                    last = p.cat || "none";
+                    var n = shown.filter(function (x) { return (x.cat || "none") === last; }).length;
+                    html += '<h3 class="col-span-full flex items-center gap-3 mt-4 first:mt-0 text-xl font-extrabold text-slate-900"><span class="w-1.5 h-6 rounded bg-blue-600"></span>' + esc(p.catName || "Outros") + '<span class="text-sm font-semibold text-slate-500">(' + n + ")</span></h3>";
+                }
+                html += card(p);
+            });
+            $("cat-grid").innerHTML = html;
             var its = items.filter(function (p) { return sel.has(p.id); });
             $("cat-bar").classList.toggle("hidden", !its.length);
             $("cat-cnt").textContent = its.length + (its.length === 1 ? " item selecionado" : " itens selecionados");
@@ -1250,6 +1292,7 @@
             $("cat-wa").href = "https://wa.me/" + String(wa).replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
         }
 
+        $("cat-chips").addEventListener("click", function (e) { var b = e.target.closest("[data-cf]"); if (b) { cur = b.dataset.cf; render(); } });
         $("cat-grid").addEventListener("click", function (e) {
             var c = e.target.closest("article"); if (!c) return;
             var d = e.target.closest("[data-d]");
@@ -1257,11 +1300,63 @@
             if (e.target.closest("[data-sel]")) { var id = c.dataset.id; if (sel.has(id)) sel.delete(id); else sel.add(id); render(); }
         });
 
-        fetch(SB_URL + "/rest/v1/produtos?select=id,nome,preco,descricao,fotos,atualizado_em&ativo=eq.true&order=ordem.asc,nome.asc", { headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY } })
-            .then(function (r) { return r.ok ? r.json() : null; })
+        var H = { headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY } };
+        // ---- Pagamento online: CEP -> área de atendimento -> Mercado Pago (valores são recalculados no servidor)
+        var area = null, pay = { areas: [] };
+        function payItems() { return items.filter(function (p) { return sel.has(p.id); }); }
+        function payTotals() { var sub = payItems().reduce(function (a, p) { return a + (p.price || 0); }, 0); return { sub: sub, taxa: area ? area.taxa : 0 }; }
+        function payRender() {
+            var its = payItems(), bad = its.some(function (p) { return !(p.price > 0); });
+            $("pay-list").innerHTML = its.map(function (p) { return '<li class="flex justify-between gap-3 px-3 py-2"><span>' + esc(p.name) + '</span><b>' + (p.price > 0 ? brl(p.price) : "Consulte") + "</b></li>"; }).join("");
+            var t = payTotals();
+            $("pay-tot").textContent = area ? "Total: " + brl(t.sub + t.taxa) + (t.taxa > 0 ? " (inclui deslocamento " + brl(t.taxa) + ")" : "") : (t.sub > 0 ? "Subtotal: " + brl(t.sub) : "");
+            $("pay-err").textContent = bad ? 'Itens marcados como "Consulte" não podem ser pagos online. Remova-os ou peça orçamento pelo WhatsApp.' : "";
+            $("pay-go").disabled = bad || !area || !its.length;
+        }
+        function payCep() {
+            var c = $("pay-cep").value.replace(/\D/g, ""); area = null; $("pay-area").textContent = ""; payRender();
+            if (c.length !== 8) return;
+            $("pay-area").className = "mt-3 text-sm font-semibold text-slate-500"; $("pay-area").textContent = "Consultando CEP…";
+            fetch("https://viacep.com.br/ws/" + c + "/json/").then(function (r) { return r.json(); }).then(function (v) {
+                var n = function (x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); };
+                if (v.erro) { $("pay-area").className = "mt-3 text-sm font-semibold text-red-600"; $("pay-area").textContent = "CEP não encontrado."; return; }
+                var a = pay.areas.filter(function (x) { return n(x.cidade) === n(v.localidade) && x.uf === v.uf; })[0];
+                if (!a) { $("pay-area").className = "mt-3 text-sm font-semibold text-red-600"; $("pay-area").textContent = "Ainda não atendemos " + v.localidade + "/" + v.uf + " pela loja online. Fale com a M7 pelo WhatsApp."; return; }
+                area = { taxa: Number(a.taxa) || 0 };
+                $("pay-area").className = "mt-3 text-sm font-semibold text-green-700";
+                $("pay-area").textContent = "Atendemos " + a.cidade + (area.taxa > 0 ? " · adicional de deslocamento: " + brl(area.taxa) : " · sem adicional de deslocamento") + (v.logradouro ? " · " + v.logradouro : "");
+                payRender();
+            }).catch(function () { $("pay-area").textContent = "Não foi possível consultar o CEP agora."; });
+        }
+        $("cat-pay").addEventListener("click", function () {
+            fetch(SB_URL + "/rest/v1/areas_atendimento?select=cidade,uf,taxa&ativo=eq.true", H).then(function (r) { return r.ok ? r.json() : []; }).then(function (a) { pay.areas = a; if ($("pay-cep").value) payCep(); }).catch(function () {});
+            $("pay-modal").classList.remove("hidden"); payRender();
+        });
+        $("pay-x").addEventListener("click", function () { $("pay-modal").classList.add("hidden"); });
+        $("pay-cep").addEventListener("input", function () { var d = this.value.replace(/\D/g, "").slice(0, 8); this.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d; payCep(); });
+        $("pay-go").addEventListener("click", function () {
+            var b = $("pay-go"), err = $("pay-err"); err.textContent = ""; b.disabled = true; b.textContent = "Aguarde…";
+            fetch(SB_URL + "/functions/v1/criar-pagamento", { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" },
+                body: JSON.stringify({ cep: $("pay-cep").value, nome: $("pay-nome").value, whatsapp: $("pay-zap").value, numero: $("pay-num").value, complemento: $("pay-comp").value, itens: payItems().map(function (p) { return { id: p.id, qtd: 1 }; }) }) })
+                .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+                .then(function (x) { if (x.ok && x.j.url) { location.href = x.j.url; return; } err.textContent = x.j.erro || "Não foi possível iniciar o pagamento."; b.disabled = false; b.textContent = "Ir para o pagamento"; })
+                .catch(function () { err.textContent = "Falha de conexão. Tente novamente."; b.disabled = false; b.textContent = "Ir para o pagamento"; });
+        });
+        (function () {
+            var m = new URLSearchParams(location.search).get("pagamento"); if (!m) return;
+            var T = { sucesso: ["Pagamento recebido! A M7 entra em contato pelo WhatsApp para agendar a instalação.", "border-green-500 text-green-800"], pendente: ["Pagamento pendente. Assim que for confirmado, a M7 entra em contato pelo WhatsApp.", "border-amber-500 text-amber-800"], falhou: ["O pagamento não foi concluído. Você pode tentar novamente ou falar com a M7 pelo WhatsApp.", "border-red-500 text-red-700"] }[m]; if (!T) return;
+            var el = $("pay-msg"); el.textContent = T[0]; el.className = "fixed top-24 inset-x-4 z-[70] max-w-xl mx-auto bg-white border-2 rounded-xl shadow-2xl p-4 text-sm font-semibold " + T[1];
+            setTimeout(function () { el.classList.add("hidden"); }, 12000);
+        })();
+
+        Promise.all([
+            fetch(SB_URL + "/rest/v1/produtos?select=id,nome,preco,descricao,fotos,categoria_id,atualizado_em&ativo=eq.true&order=ordem.asc,nome.asc", H).then(function (r) { return r.ok ? r.json() : null; }),
+            fetch(SB_URL + "/rest/v1/categorias?select=id,nome&ativo=eq.true&order=ordem.asc,nome.asc", H).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+        ])
+            .then(function (res) { cats = Array.isArray(res[1]) ? res[1] : []; return res[0]; })
             .then(function (rows) {
                 if (!Array.isArray(rows) || !rows.length) return;
-                items = rows.map(function (r) { return { id: r.id, name: r.nome, price: Number(r.preco) || 0, desc: r.descricao, imgs: r.fotos || [] }; });
+                items = rows.map(function (r) { return { id: r.id, name: r.nome, price: Number(r.preco) || 0, desc: r.descricao, imgs: r.fotos || [], cat: r.categoria_id || null, catName: (cats.filter(function (c) { return c.id === r.categoria_id; })[0] || {}).nome || "" }; });
                 var up = rows.reduce(function (m, r) { return r.atualizado_em > m ? r.atualizado_em : m; }, "");
                 if (up) $("cat-upd").textContent = "Preços atualizados em " + new Date(up).toLocaleDateString("pt-BR") + ".";
                 $("catalogo").classList.remove("hidden");
