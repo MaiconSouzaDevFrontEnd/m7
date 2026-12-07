@@ -1079,9 +1079,9 @@
                 const multi = item.images.length > 1;
                 const slides = item.images.map((src, i) => `<img src="${src}" alt="${item.title} (foto ${i + 1} de ${item.images.length})" width="640" height="366" loading="lazy" decoding="async" class="eq-slide absolute inset-0 w-full h-full object-cover${i === 0 ? ' is-active' : ''}">`).join('');
                 const dots = multi ? `<div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/70 backdrop-blur-sm">${item.images.map((_, i) => `<button type="button" class="eq-dot${i === 0 ? ' is-active' : ''}" aria-label="Ver foto ${i + 1} de ${item.images.length}"></button>`).join('')}</div>` : '';
-                return `<div class="eq-media relative h-56 bg-white border-b border-slate-100 overflow-hidden"${multi ? ' data-multi="1" role="group" aria-roledescription="carrossel" aria-label="Fotos de ' + item.title + '"' : ''}>${badge}${slides}${dots}</div>`;
+                return `<div class="eq-media relative h-56 bg-white border-b border-slate-100 overflow-hidden"${multi ? ' data-multi="1" role="group" aria-roledescription="carrossel" aria-label="Fotos de ' + item.title + '"' : ''}>${slides}${dots}</div>`;
             }
-            return `<div class="relative bg-white h-56 p-6 flex items-center justify-center border-b border-slate-100 overflow-hidden">${badge}<img src="${item.image}" alt="${item.title}" width="400" height="300" loading="lazy" decoding="async" class="max-h-40 max-w-full object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/400x300/f8fafc/0f172a?text=M7+Tecnologia'"></div>`;
+            return `<div class="relative bg-white h-56 p-6 flex items-center justify-center border-b border-slate-100 overflow-hidden"><img src="${item.image}" alt="${item.title}" width="400" height="300" loading="lazy" decoding="async" class="max-h-40 max-w-full object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/400x300/f8fafc/0f172a?text=M7+Tecnologia'"></div>`;
         }
 
         // Alterna as fotos dos blocos a cada 4 segundos (pausa com mouse/foco; sem autoplay se o usuário reduz animações)
@@ -1119,6 +1119,7 @@
                         ${equipmentMedia(item)}
 
                         <div class="p-6 pb-4">
+                            <span class="inline-flex items-center text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 mb-2.5">${item.tag}</span>
                             <h3 class="font-extrabold text-lg sm:text-xl text-slate-900 mb-2.5 leading-snug">${item.title}</h3>
                             <p class="text-slate-600 text-sm leading-relaxed mb-5">${item.description}</p>
                             <div class="flex flex-wrap gap-2 mb-4">
@@ -1257,6 +1258,17 @@
                 link.addEventListener('click', () => setMenu(false));
             });
 
+            // Fecha o menu ao clicar/tocar fora dele, ao apertar Esc ou ao voltar para a tela grande
+            document.addEventListener('pointerdown', (e) => {
+                if (mobileMenu.classList.contains('hidden')) return;
+                if (mobileMenu.contains(e.target) || mobileMenuBtn.contains(e.target)) return;
+                setMenu(false);
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) { setMenu(false); mobileMenuBtn.focus(); }
+            });
+            window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
             // Seleção de serviços do orçamento (delegação de eventos)
             document.getElementById('services-checkboxes').addEventListener('click', (e) => {
                 const btn = e.target.closest('button[data-service]');
@@ -1290,11 +1302,10 @@
                 : '<div class="mt-3 flex items-center justify-between gap-2"><div class="flex items-center border-2 border-blue-600 rounded-xl overflow-hidden"><button type="button" data-act="dec" aria-label="Diminuir quantidade" class="' + STEP + '">−</button><span class="w-8 text-center font-bold text-slate-900" aria-live="polite">' + n + '</span><button type="button" data-act="inc" aria-label="Aumentar quantidade" class="' + STEP + '">+</button></div><button type="button" data-act="rm" class="text-xs font-semibold text-slate-500 hover:text-red-600 underline">Remover</button></div>' +
                   (pr ? '<div class="mt-1.5 text-xs text-slate-500">' + n + " × " + brl(p.price) + " = <b class=\"text-slate-800\">" + brl(p.price * n) + "</b></div>" : "");
             return '<article data-id="' + esc(p.id) + '" class="group bg-white rounded-2xl overflow-hidden border ' + (n ? "border-blue-500 ring-2 ring-blue-100" : "border-slate-200") + ' shadow-sm hover:shadow-xl transition-shadow flex flex-col">' +
-                '<div class="relative bg-slate-50">' + (p.catName ? '<span class="absolute top-2 left-2 z-10 text-[10px] sm:text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 shadow-sm">' + esc(p.catName) + "</span>" : "") +
-                '<div class="cat-car flex overflow-x-auto snap-x snap-mandatory">' +
+                '<div class="relative bg-slate-50">' + '<div class="cat-car flex overflow-x-auto snap-x snap-mandatory">' +
                 im.map(function (s) { return '<img src="' + esc(s) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" class="w-full shrink-0 snap-center aspect-[4/3] object-cover">'; }).join("") + "</div>" +
                 (im.length > 1 ? '<button type="button" data-d="-1" aria-label="Foto anterior" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/60 text-white text-xl leading-none">‹</button><button type="button" data-d="1" aria-label="Próxima foto" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/60 text-white text-xl leading-none">›</button>' : "") + "</div>" +
-                '<div class="p-3 sm:p-4 flex flex-col flex-1"><h3 class="font-bold text-sm sm:text-base text-slate-900 leading-snug line-clamp-2">' + esc(p.name) + "</h3>" +
+                '<div class="p-3 sm:p-4 flex flex-col flex-1">' + (p.catName ? '<span class="self-start text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100 mb-1.5">' + esc(p.catName) + "</span>" : "") + '<h3 class="font-bold text-sm sm:text-base text-slate-900 leading-snug line-clamp-2">' + esc(p.name) + "</h3>" +
                 (p.desc ? '<p class="mt-1 text-slate-500 text-xs sm:text-sm leading-relaxed line-clamp-2">' + esc(p.desc) + "</p>" : "") +
                 '<div class="mt-auto pt-3"><div class="text-xl sm:text-2xl font-extrabold text-slate-900">' + (pr ? brl(p.price) : "Consulte") + "</div>" +
                 (pr ? '<div class="text-[11px] sm:text-xs text-green-700 font-semibold">em até 12x no cartão · Pix · boleto</div>' : '<div class="text-xs text-slate-500">Valor sob consulta</div>') + buy + "</div></div></article>";

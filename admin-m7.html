@@ -30,7 +30,7 @@ button{font:inherit;cursor:pointer;padding:10px 14px;border-radius:10px;border:1
 #nt{position:sticky;top:0;color:var(--ok);font-weight:600;min-height:1.4em}
 .frm{display:flex;flex-direction:column;gap:10px}
 [hidden]{display:none!important}details{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:4px 16px 14px;margin:12px 0}summary{cursor:pointer;font-weight:700;font-size:16px;padding:10px 0}.sc{max-height:420px;overflow:auto;padding-right:4px;margin-top:8px}details .it{background:var(--bg)}.th2{width:120px;height:40px;object-fit:cover;border-radius:6px}.grp{margin:18px 0 8px;font-size:14px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}select{padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;max-width:100%}.th{display:flex;gap:10px;flex-wrap:wrap}.th span{position:relative}
-.th img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+.th img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--bd)}.guia{background:var(--bg);border:1px dashed var(--ac);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5}.guia select{margin-left:6px}
 .th u{position:absolute;top:-8px;right:-8px;background:var(--rd);color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;text-decoration:none;cursor:pointer}
 </style>
 </head>
@@ -43,7 +43,7 @@ const SB_URL="https://uczeveakoanjboviggkd.supabase.co",SB_KEY="eyJhbGciOiJIUzI1
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let sb=null,user=null,rows=[],cats=[],areas=[],peds=[],ads=[],cfg={},adImg=null,OPEN=new Set(["prod","ped"]),PEDN=100,ed={fotos:[]},note="";
+let sb=null,user=null,lastDim={w:0,h:0},fitMode="contain",rows=[],cats=[],areas=[],peds=[],ads=[],cfg={},adImg=null,OPEN=new Set(["prod","ped"]),PEDN=100,ed={fotos:[]},note="";
 try{sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){}
 const flash=t=>{const n=$("#nt");if(n)n.textContent=t};
 const grab=()=>{const g=i=>$(i)?$(i).value:"";ed.nome=g("#fn");ed.preco=g("#fp");ed.ordem=g("#fo");ed.categoria_id=g("#fc")||null;ed.descricao=g("#fd");if($("#fa"))ed.ativo=$("#fa").checked};
@@ -95,14 +95,15 @@ function view(){
     <input id="fo" type="number" placeholder="Ordem de exibição (1, 2, 3…)" value="${esc(ed.ordem)}">
     <label class="ctl"><input id="fa" type="checkbox" style="width:auto" ${ed.ativo===false?"":"checked"}> Visível no site</label>
     <div class="th">${ed.fotos.map((s,i)=>`<span><img src="${esc(s)}" alt=""><u data-rm="${i}">×</u></span>`).join("")}</div>
+    <div class="guia"><b>Foto do produto no card da loja</b><br>Tamanho ideal: <b>1200 × 900 px</b> (proporção 4:3, na horizontal). Mínimo recomendado: 800 × 600 px. Deixe o produto no centro, com folga nas bordas e fundo claro. O sistema ajusta sozinho a foto para 1200 × 900.<br><label>Ajuste: <select id="fm" aria-label="Como ajustar a foto"><option value="contain" ${fitMode==="contain"?"selected":""}>Caber inteira (fundo branco)</option><option value="cover" ${fitMode==="cover"?"selected":""}>Preencher o card (corta as bordas)</option></select></label></div>
     <input id="ff" type="file" accept="image/*" multiple>
     <button class="pri" id="sv">${ed.id?"Salvar alterações":"Adicionar produto"}</button>
     ${ed.id?'<button id="cn">Cancelar edição</button>':""}
   </div>`;
 }
 
-function shrink(f,mx){mx=mx||900;return new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);c.toBlob(b=>res(b),"image/jpeg",.82)};i.onerror=()=>res(null);i.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
-async function upload(f,mx,pre){const b=await shrink(f,mx);if(!b)return null;const path=(pre||"")+crypto.randomUUID()+".jpg";const r=await sb.storage.from("produtos").upload(path,b,{contentType:"image/jpeg"});if(r.error){flash("Erro na foto: "+r.error.message);return null}return sb.storage.from("produtos").getPublicUrl(path).data.publicUrl}
+function shrink(f,mx,fit){mx=mx||900;return new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{lastDim={w:i.width,h:i.height};const c=document.createElement("canvas"),x=c.getContext("2d");if(fit){c.width=fit.w;c.height=fit.h;x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);const k=fit.mode==="cover"?Math.max(c.width/i.width,c.height/i.height):Math.min(c.width/i.width,c.height/i.height),w=i.width*k,h=i.height*k;x.imageSmoothingQuality="high";x.drawImage(i,(c.width-w)/2,(c.height-h)/2,w,h)}else{const k=Math.min(1,mx/Math.max(i.width,i.height));c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);x.drawImage(i,0,0,c.width,c.height)}c.toBlob(b=>res(b),"image/jpeg",.85)};i.onerror=()=>res(null);i.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
+async function upload(f,mx,pre,fit){const b=await shrink(f,mx,fit);if(!b)return null;const path=(pre||"")+crypto.randomUUID()+".jpg";const r=await sb.storage.from("produtos").upload(path,b,{contentType:"image/jpeg"});if(r.error){flash("Erro na foto: "+r.error.message);return null}return sb.storage.from("produtos").getPublicUrl(path).data.publicUrl}
 
 $("#app").addEventListener("toggle",e=>{const s=e.target.dataset&&e.target.dataset.sec;if(s){e.target.open?OPEN.add(s):OPEN.delete(s)}},true);
 function filtraPed(){const q=($("#pq")?$("#pq").value:"").toLowerCase().trim(),d1=$("#pd1").value,d2=$("#pd2").value,st=$("#pst").value;let n=0,pg=0,soma=0;document.querySelectorAll('[data-qg="ped"] .it').forEach(el=>{const ok=(!q||(el.dataset.s||"").includes(q))&&(!d1||el.dataset.d>=d1)&&(!d2||el.dataset.d<=d2)&&(!st||el.dataset.st===st);el.hidden=!ok;if(ok){n++;if(["pago","agendado","concluido"].includes(el.dataset.st)){pg++;soma+=+el.dataset.t||0}}});const s=$("#ped-sum");if(s)s.textContent=n+" pedido(s) · "+pg+" pago(s) · recebido: R$ "+soma.toFixed(2).replace(".",",")+(peds.length>=PEDN?" · mostrando os "+PEDN+" mais recentes (use “Carregar pedidos mais antigos”)":"")}
@@ -145,7 +146,8 @@ $("#app").addEventListener("change",async e=>{
   if(t.hasAttribute("data-cat")&&id){const r=await sb.from("produtos").update({categoria_id:t.value||null,atualizado_em:new Date().toISOString()}).eq("id",id);if(r.error){flash("Erro: "+r.error.message);return}await load();note="Produto movido de divisão ✓";view();return}
   if(t.hasAttribute("data-pr")&&id){const r=await sb.from("produtos").update({preco:parseFloat(t.value)||0,atualizado_em:new Date().toISOString()}).eq("id",id);flash(r.error?"Erro: "+r.error.message:"Preço salvo ✓");return}
   if(t.hasAttribute("data-at")&&id){const r=await sb.from("produtos").update({ativo:t.checked,atualizado_em:new Date().toISOString()}).eq("id",id);flash(r.error?"Erro: "+r.error.message:t.checked?"Agora visível no site ✓":"Escondido do site ✓");return}
-  if(t.id==="ff"){grab();flash("Enviando fotos…");for(const f of t.files){const u=await upload(f);if(u)ed.fotos.push(u)}view();flash("Fotos enviadas. Clique em salvar para concluir.")}
+  if(t.id==="fm"){fitMode=t.value;return}
+  if(t.id==="ff"){grab();flash("Enviando fotos…");let small=0;for(const f of t.files){const u=await upload(f,0,"",{w:1200,h:900,mode:fitMode});if(u){ed.fotos.push(u);if(lastDim.w<800||lastDim.h<600)small++}}view();flash("Fotos enviadas e ajustadas para 1200 × 900."+(small?" Atenção: "+small+" foto(s) original(is) menor(es) que 800 × 600 podem ficar borradas.":"")+" Clique em salvar para concluir.")}
 });
 (async()=>{
   if(sb){const s=await sb.auth.getSession();if(s.data.session){user=s.data.session.user;await load()}}
