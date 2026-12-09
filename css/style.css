@@ -78,3 +78,11 @@
         .ad-slide.is-active { opacity: 1; transform: none; pointer-events: auto; }
         .ad-slide.is-prev { transform: translateX(-32px); }
         @media (prefers-reduced-motion: reduce) { .ad-slide { transition: none; transform: none; } }
+
+        /* Espaço publicitário: altura definida no admin (var --ad-h), limitada no celular */
+        .ad-box-h { height: var(--ad-h, 160px); }
+        @media (max-width: 639px) { .ad-box-h { height: min(var(--ad-h, 160px), 150px); } }
+
+        /* Banners pequenos da loja: altura definida no admin (var --lb-h) */
+        .lb-h { height: var(--lb-h, 112px); }
+        @media (max-width: 639px) { .lb-h { height: min(var(--lb-h, 112px), 110px); } }
