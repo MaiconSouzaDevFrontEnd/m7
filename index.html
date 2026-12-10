@@ -93,15 +93,15 @@
                 </a>
 
                 <nav class="hidden lg:flex items-center gap-4 xl:gap-6">
-                    <a href="#inicio" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Início</a>
-                    <a href="#catalogo" data-cat-link class="hidden text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Catálogo</a>
-                    <a href="#ti-redes" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">TI & Redes</a>
-                    <a href="#seguranca" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Segurança</a>
-                    <a href="#acesso" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Acesso</a>
-                    <a href="#portoes" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Portões</a>
-                    <a href="#equipamentos" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Equipamentos</a>
-                    <a href="#orcamento" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Orçamento</a>
-                    <a href="#sobre" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Sobre</a>
+                    <a data-t="menu.d.inicio" href="#inicio" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Início</a>
+                    <a data-t="menu.d.catalogo" href="#catalogo" data-cat-link class="hidden text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Catálogo</a>
+                    <a data-t="menu.d.ti-redes" href="#ti-redes" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">TI & Redes</a>
+                    <a data-t="menu.d.seguranca" href="#seguranca" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Segurança</a>
+                    <a data-t="menu.d.acesso" href="#acesso" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Acesso</a>
+                    <a data-t="menu.d.portoes" href="#portoes" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Portões</a>
+                    <a data-t="menu.d.equipamentos" href="#equipamentos" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Equipamentos</a>
+                    <a data-t="menu.d.orcamento" href="#orcamento" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Orçamento</a>
+                    <a data-t="menu.d.sobre" href="#sobre" class="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors">Sobre</a>
                 </nav>
 
                 <div class="flex items-center gap-2">
@@ -110,7 +110,7 @@
                        target="_blank" rel="noopener noreferrer"
                        class="hidden sm:inline-flex items-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg shadow-md transition-all transform hover:-translate-y-0.5">
                         <i data-lucide="message-circle" class="w-3.5 h-3.5 fill-slate-950"></i>
-                        <span>Orçamento</span>
+                        <span data-t="menu.cta">Orçamento</span>
                     </a>
 
                     <button id="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-2.5 rounded-xl text-slate-200 hover:text-cyan-300 hover:bg-white/10 focus:outline-none">
@@ -122,16 +122,16 @@
 
         <!-- Menu Mobile -->
         <div id="mobile-menu" class="hidden lg:hidden bg-slate-950 border-b border-white/10 px-4 pt-2 pb-6 space-y-1.5 shadow-2xl">
-            <a href="#inicio" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Início</a>
-            <a href="#catalogo" data-cat-link class="mobile-link hidden block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Catálogo de Preços</a>
-            <a href="#ti-redes" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">TI & Redes</a>
-            <a href="#seguranca" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Segurança Eletrônica</a>
-            <a href="#acesso" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Controle de Acesso</a>
-            <a href="#portoes" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Portões Automáticos</a>
-            <a href="#equipamentos" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Equipamentos Intelbras</a>
-            <a href="#orcamento" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Solicitar Orçamento</a>
-            <a href="#sobre" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Sobre</a>
-            <a href="#localizacao" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Localização</a>
+            <a data-t="menu.m.inicio" href="#inicio" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Início</a>
+            <a data-t="menu.m.catalogo" href="#catalogo" data-cat-link class="mobile-link hidden block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Catálogo de Preços</a>
+            <a data-t="menu.m.ti-redes" href="#ti-redes" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">TI & Redes</a>
+            <a data-t="menu.m.seguranca" href="#seguranca" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Segurança Eletrônica</a>
+            <a data-t="menu.m.acesso" href="#acesso" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Controle de Acesso</a>
+            <a data-t="menu.m.portoes" href="#portoes" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Portões Automáticos</a>
+            <a data-t="menu.m.equipamentos" href="#equipamentos" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Equipamentos Intelbras</a>
+            <a data-t="menu.m.orcamento" href="#orcamento" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Solicitar Orçamento</a>
+            <a data-t="menu.m.sobre" href="#sobre" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Sobre</a>
+            <a data-t="menu.m.localizacao" href="#localizacao" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Localização</a>
             <div class="pt-3">
                 <a href="https://wa.me/5516991780786?text=Ol%C3%A1%20Maicon!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." 
                    target="_blank" rel="noopener noreferrer"
@@ -566,6 +566,34 @@
             </div>
         </section>
 
+        <!-- DETALHES DO PRODUTO (abre ao clicar no card; fecha no X vermelho, fora da janela ou com Esc) -->
+        <div id="prod-modal" class="hidden fixed inset-0 z-[65] bg-slate-950/70 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+            <div id="pm-wrap" class="min-h-full flex items-center justify-center p-3 sm:p-6">
+                <div id="pm-box" class="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl overflow-hidden grid md:grid-cols-2">
+                    <button type="button" id="pm-x" aria-label="Fechar" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-red-600 hover:bg-red-700 text-white text-2xl leading-none font-bold shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-red-300">&times;</button>
+                    <div class="bg-slate-50 relative">
+                        <div id="pm-car" class="cat-car flex overflow-x-auto snap-x snap-mandatory"></div>
+                        <button type="button" id="pm-prev" aria-label="Foto anterior" class="hidden absolute left-2 top-[40%] w-9 h-9 rounded-full bg-slate-900/60 text-white text-2xl leading-none">&lsaquo;</button>
+                        <button type="button" id="pm-next" aria-label="Próxima foto" class="hidden absolute right-2 top-[40%] w-9 h-9 rounded-full bg-slate-900/60 text-white text-2xl leading-none">&rsaquo;</button>
+                        <div id="pm-thumbs" class="flex gap-2 p-3 overflow-x-auto"></div>
+                    </div>
+                    <div class="p-5 sm:p-6 flex flex-col gap-2">
+                        <span id="pm-cat" class="self-start text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 hidden"></span>
+                        <h3 id="pm-title" class="font-extrabold text-xl sm:text-2xl text-slate-900 leading-snug pr-8"></h3>
+                        <div id="pm-price" class="text-3xl font-extrabold text-slate-900"></div>
+                        <div id="pm-parc" class="text-sm text-green-700 font-semibold"></div>
+                        <p id="pm-desc" class="text-slate-600 text-sm leading-relaxed whitespace-pre-line max-h-44 overflow-auto"></p>
+                        <div id="pm-buy" class="mt-1"></div>
+                        <div class="flex flex-wrap gap-2 mt-1">
+                            <button type="button" id="pm-share" class="inline-flex items-center gap-2 border-2 border-blue-600 text-blue-700 hover:bg-blue-50 font-bold text-sm px-4 py-2 rounded-xl"><i data-lucide="share-2" class="w-4 h-4"></i>Compartilhar</button>
+                            <button type="button" id="pm-copy" class="inline-flex items-center gap-2 border-2 border-slate-300 text-slate-700 hover:bg-slate-50 font-bold text-sm px-4 py-2 rounded-xl">Copiar link</button>
+                            <a id="pm-wa" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-slate-950 font-bold text-sm px-4 py-2 rounded-xl">Perguntar no WhatsApp</a>
+                        </div>
+                        <p id="pm-msg" class="text-xs text-slate-500 min-h-[1rem]" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!-- PAGAMENTO ONLINE (Mercado Pago) -->
         <div id="pay-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/70 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="pay-title">
             <div class="min-h-full flex items-center justify-center p-4">
@@ -838,13 +866,13 @@
                 <div class="lg:col-span-3">
                     <h4 data-t="rodape.h41" class="font-bold text-slate-900 text-base mb-4">Navegação</h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a data-t="rodape.a1" href="#inicio" class="text-slate-500 hover:text-blue-600 transition-colors">Início</a></li>
-                        <li><a data-t="rodape.a2" href="#ti-redes" class="text-slate-500 hover:text-blue-600 transition-colors">TI & Infraestrutura de Redes</a></li>
-                        <li><a data-t="rodape.a3" href="#seguranca" class="text-slate-500 hover:text-blue-600 transition-colors">Segurança Eletrônica & Portões</a></li>
-                        <li><a data-t="rodape.a4" href="#equipamentos" class="text-slate-500 hover:text-blue-600 transition-colors">Equipamentos Intelbras</a></li>
-                        <li><a data-t="rodape.a5" href="#orcamento" class="text-slate-500 hover:text-blue-600 transition-colors">Solicitar Orçamento</a></li>
-                        <li><a data-t="rodape.a6" href="#sobre" class="text-slate-500 hover:text-blue-600 transition-colors">Sobre a M7</a></li>
-                        <li><a data-t="rodape.a7" href="#localizacao" class="text-slate-500 hover:text-blue-600 transition-colors">Localização</a></li>
+                        <li><a data-href="rodape.l1" data-t="rodape.a1" href="#inicio" class="text-slate-500 hover:text-blue-600 transition-colors">Início</a></li>
+                        <li><a data-href="rodape.l2" data-t="rodape.a2" href="#ti-redes" class="text-slate-500 hover:text-blue-600 transition-colors">TI & Infraestrutura de Redes</a></li>
+                        <li><a data-href="rodape.l3" data-t="rodape.a3" href="#seguranca" class="text-slate-500 hover:text-blue-600 transition-colors">Segurança Eletrônica & Portões</a></li>
+                        <li><a data-href="rodape.l4" data-t="rodape.a4" href="#equipamentos" class="text-slate-500 hover:text-blue-600 transition-colors">Equipamentos Intelbras</a></li>
+                        <li><a data-href="rodape.l5" data-t="rodape.a5" href="#orcamento" class="text-slate-500 hover:text-blue-600 transition-colors">Solicitar Orçamento</a></li>
+                        <li><a data-href="rodape.l6" data-t="rodape.a6" href="#sobre" class="text-slate-500 hover:text-blue-600 transition-colors">Sobre a M7</a></li>
+                        <li><a data-href="rodape.l7" data-t="rodape.a7" href="#localizacao" class="text-slate-500 hover:text-blue-600 transition-colors">Localização</a></li>
                     </ul>
                 </div>
 
@@ -853,7 +881,7 @@
                     <ul class="space-y-3.5 text-sm">
                         <li class="flex items-start gap-3">
                             <i data-lucide="map-pin" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
-                            <a data-t="rodape.a8" href="https://www.google.com/maps/search/?api=1&amp;query=-21.1603049,-47.8087071" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-blue-600 transition-colors">Campos Elíseos, Ribeirão Preto – SP e região</a>
+                            <a data-href="rodape.l8" data-t="rodape.a8" href="https://www.google.com/maps/search/?api=1&amp;query=-21.1603049,-47.8087071" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-blue-600 transition-colors">Campos Elíseos, Ribeirão Preto – SP e região</a>
                         </li>
                         <li class="flex items-start gap-3">
                             <i data-lucide="phone" class="w-5 h-5 text-whatsapp-500 shrink-0 mt-0.5"></i>
@@ -868,7 +896,7 @@
                         </li>
                         <li class="flex items-start gap-3">
                             <i data-lucide="mail" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
-                            <a data-t="rodape.a9" href="mailto:m7informaticarp@gmail.com" class="text-slate-600 hover:text-blue-600 transition-colors">
+                            <a data-href="rodape.l9" data-t="rodape.a9" href="mailto:m7informaticarp@gmail.com" class="text-slate-600 hover:text-blue-600 transition-colors">
                                 m7informaticarp@gmail.com
                             </a>
                         </li>
@@ -1337,12 +1365,16 @@
         function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
         var STEP = 'w-9 h-9 text-lg font-bold text-blue-700 hover:bg-blue-50';
 
-        function card(p) {
-            var im = p.imgs && p.imgs.length ? p.imgs : [PH], n = qty(p.id), pr = p.price > 0;
-            var buy = n === 0
+        function buyBlock(p) {
+            var n = qty(p.id), pr = p.price > 0;
+            return n === 0
                 ? '<button type="button" data-act="add" class="mt-3 w-full py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white transition-colors">' + (pr ? "Adicionar ao carrinho" : "Adicionar ao orçamento") + "</button>"
                 : '<div class="mt-3 flex items-center justify-between gap-2"><div class="flex items-center border-2 border-blue-600 rounded-xl overflow-hidden"><button type="button" data-act="dec" aria-label="Diminuir quantidade" class="' + STEP + '">−</button><span class="w-8 text-center font-bold text-slate-900" aria-live="polite">' + n + '</span><button type="button" data-act="inc" aria-label="Aumentar quantidade" class="' + STEP + '">+</button></div><button type="button" data-act="rm" class="text-xs font-semibold text-slate-500 hover:text-red-600 underline">Remover</button></div>' +
                   (pr ? '<div class="mt-1.5 text-xs text-slate-500">' + n + " × " + brl(p.price) + " = <b class=\"text-slate-800\">" + brl(p.price * n) + "</b></div>" : "");
+        }
+        function card(p) {
+            var im = p.imgs && p.imgs.length ? p.imgs : [PH], n = qty(p.id), pr = p.price > 0;
+            var buy = buyBlock(p);
             return '<article data-id="' + esc(p.id) + '" class="group bg-white rounded-2xl overflow-hidden border ' + (n ? "border-blue-500 ring-2 ring-blue-100" : "border-slate-200") + ' shadow-sm hover:shadow-xl transition-shadow flex flex-col">' +
                 '<div class="relative bg-slate-50">' + '<div class="cat-car flex overflow-x-auto snap-x snap-mandatory">' +
                 im.map(function (s) { return '<img src="' + esc(s) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" class="w-full shrink-0 snap-center aspect-[4/3] object-cover">'; }).join("") + "</div>" +
@@ -1350,7 +1382,7 @@
                 '<div class="p-3 sm:p-4 flex flex-col flex-1">' + (p.catName ? '<span class="self-start text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100 mb-1.5">' + esc(p.catName) + "</span>" : "") + '<h3 class="font-bold text-sm sm:text-base text-slate-900 leading-snug line-clamp-2">' + esc(p.name) + "</h3>" +
                 (p.desc ? '<p class="mt-1 text-slate-500 text-xs sm:text-sm leading-relaxed line-clamp-2">' + esc(p.desc) + "</p>" : "") +
                 '<div class="mt-auto pt-3"><div class="text-xl sm:text-2xl font-extrabold text-slate-900">' + (pr ? brl(p.price) : "Consulte") + "</div>" +
-                (pr ? '<div class="text-[11px] sm:text-xs text-green-700 font-semibold">' + parcTxt(p.price) + '</div>' : '<div class="text-xs text-slate-500">Valor sob consulta</div>') + buy + "</div></div></article>";
+                (pr ? '<div class="text-[11px] sm:text-xs text-green-700 font-semibold">' + parcTxt(p.price) + '</div>' : '<div class="text-xs text-slate-500">Valor sob consulta</div>') + '<button type="button" data-act="det" class="mt-2 self-start text-xs font-semibold text-blue-700 underline hover:text-blue-900">Ver detalhes</button>' + buy + "</div></div></article>";
         }
 
         function render() {
@@ -1420,14 +1452,77 @@
         document.addEventListener("m7config", function () { if (bannerList !== null) renderBanners(bannerList); });
 
         $("cat-chips").addEventListener("click", function (e) { var b = e.target.closest("[data-cf]"); if (b) { cur = b.dataset.cf; render(); } });
+
+        // ---- Detalhes do produto, compartilhar e link direto (?p=ID)
+        var pmId = null, pmFocus = null;
+        function pmUrl(id) { return location.origin + location.pathname + "?p=" + encodeURIComponent(id) + "#catalogo"; }
+        function pmText(p) { return p.name + (p.price > 0 ? " — " + brl(p.price) : "") + "\nM7 Tecnologia & Segurança · Ribeirão Preto"; }
+        function pmBuyRender() { var p = items.filter(function (x) { return x.id === pmId; })[0]; if (p) $("pm-buy").innerHTML = buyBlock(p); }
+        function openProd(id) {
+            var p = items.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+            pmId = id; pmFocus = document.activeElement;
+            var imgs = p.imgs && p.imgs.length ? p.imgs : [PH], car = $("pm-car"), th = $("pm-thumbs"); car.textContent = ""; th.textContent = "";
+            imgs.forEach(function (u, k) {
+                var im = mk("img", "w-full shrink-0 snap-center aspect-[4/3] object-contain bg-white"); im.src = u; im.alt = p.name + " (foto " + (k + 1) + " de " + imgs.length + ")"; im.decoding = "async"; car.appendChild(im);
+                if (imgs.length > 1) { var b = mk("button", "shrink-0 w-14 h-14 rounded-lg border-2 border-slate-200 overflow-hidden bg-white"); b.type = "button"; b.setAttribute("aria-label", "Ver foto " + (k + 1)); var t = mk("img", "w-full h-full object-cover"); t.src = u; t.alt = ""; b.appendChild(t); b.addEventListener("click", function () { car.scrollTo({ left: car.clientWidth * k, behavior: "smooth" }); }); th.appendChild(b); }
+            });
+            $("pm-prev").classList.toggle("hidden", imgs.length < 2); $("pm-next").classList.toggle("hidden", imgs.length < 2); car.scrollLeft = 0;
+            $("pm-cat").textContent = p.catName || ""; $("pm-cat").classList.toggle("hidden", !p.catName);
+            $("pm-title").textContent = p.name; $("pm-price").textContent = p.price > 0 ? brl(p.price) : "Consulte";
+            $("pm-parc").textContent = p.price > 0 ? parcTxt(p.price) : "Valor sob consulta";
+            $("pm-desc").textContent = p.desc || ""; $("pm-desc").classList.toggle("hidden", !p.desc);
+            $("pm-wa").href = "https://wa.me/" + String(wa).replace(/\D/g, "") + "?text=" + encodeURIComponent("Olá Maicon! Tenho interesse em: " + p.name + (p.price > 0 ? " (" + brl(p.price) + ")" : "") + "\n" + pmUrl(id));
+            $("pm-msg").textContent = ""; pmBuyRender();
+            $("prod-modal").classList.remove("hidden"); document.body.style.overflow = "hidden"; $("pm-x").focus();
+            try { history.replaceState(null, "", "?p=" + encodeURIComponent(id) + "#catalogo"); } catch (e) {}
+            if (window.lucide) lucide.createIcons();
+        }
+        function closeProd() {
+            if ($("prod-modal").classList.contains("hidden")) return;
+            $("prod-modal").classList.add("hidden"); document.body.style.overflow = ""; pmId = null;
+            try { history.replaceState(null, "", location.pathname + "#catalogo"); } catch (e) {}
+            if (pmFocus && pmFocus.focus) pmFocus.focus();
+        }
+        $("pm-x").addEventListener("click", closeProd);
+        $("pm-wrap").addEventListener("click", function (e) { var inside = e.composedPath ? e.composedPath().indexOf($("pm-box")) > -1 : !!e.target.closest("#pm-box"); if (!inside) closeProd(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeProd(); });
+        $("pm-prev").addEventListener("click", function () { $("pm-car").scrollBy({ left: -$("pm-car").clientWidth, behavior: "smooth" }); });
+        $("pm-next").addEventListener("click", function () { $("pm-car").scrollBy({ left: $("pm-car").clientWidth, behavior: "smooth" }); });
+        $("pm-buy").addEventListener("click", function (e) {
+            var a = e.target.closest("[data-act]"); if (!a || !pmId) return; var n = qty(pmId);
+            if (a.dataset.act === "add") setQty(pmId, 1); else if (a.dataset.act === "inc") setQty(pmId, n + 1); else if (a.dataset.act === "dec") setQty(pmId, n - 1); else if (a.dataset.act === "rm") setQty(pmId, 0);
+            render(); pmBuyRender();
+        });
+        function pmFallback(p) { window.open("https://wa.me/?text=" + encodeURIComponent(pmText(p) + "\n" + pmUrl(p.id)), "_blank", "noopener"); }
+        $("pm-copy").addEventListener("click", function () {
+            var u = pmUrl(pmId), ok = function () { $("pm-msg").textContent = "Link copiado!"; };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok).catch(function () { $("pm-msg").textContent = u; }); else $("pm-msg").textContent = u;
+        });
+        $("pm-share").addEventListener("click", async function () {
+            var p = items.filter(function (x) { return x.id === pmId; })[0]; if (!p) return;
+            var data = { title: p.name, text: pmText(p) + "\n" + pmUrl(p.id) };
+            try {
+                var u = p.imgs && p.imgs[0];
+                if (u && navigator.canShare) {
+                    var b = await (await fetch(u)).blob(), ext = (b.type.split("/")[1] || "jpg").replace("jpeg", "jpg").slice(0, 4), f = new File([b], "produto-m7." + ext, { type: b.type || "image/jpeg" });
+                    if (navigator.canShare({ files: [f] })) data.files = [f];
+                }
+            } catch (e) { /* compartilha sem a foto */ }
+            if (navigator.share) { try { await navigator.share(data); } catch (e) { if (e && e.name !== "AbortError") pmFallback(p); } return; }
+            pmFallback(p);
+        });
+        function openFromUrl() { var id = new URLSearchParams(location.search).get("p"); if (id && items.some(function (x) { return x.id === id; })) openProd(id); }
+
         $("cat-q").addEventListener("input", function () { q = this.value.slice(0, 60); render(); });
         $("cat-sort").addEventListener("change", function () { sortBy = this.value; render(); });
         $("cat-grid").addEventListener("click", function (e) {
             var c = e.target.closest("article"); if (!c) return;
             var d = e.target.closest("[data-d]");
             if (d) { var car = c.querySelector(".cat-car"); car.scrollBy({ left: car.clientWidth * Number(d.dataset.d), behavior: "smooth" }); return; }
-            var a = e.target.closest("[data-act]"); if (!a) return;
+            var a = e.target.closest("[data-act]");
+            if (!a) { if (!e.target.closest("button,a")) openProd(c.dataset.id); return; }
             var id = c.dataset.id, n = qty(id);
+            if (a.dataset.act === "det") { openProd(id); return; }
             if (a.dataset.act === "add") setQty(id, 1); else if (a.dataset.act === "inc") setQty(id, n + 1); else if (a.dataset.act === "dec") setQty(id, n - 1); else if (a.dataset.act === "rm") setQty(id, 0);
             render();
         });
@@ -1501,6 +1596,7 @@
                 $("catalogo").classList.remove("hidden");
                 document.querySelectorAll("[data-cat-link]").forEach(function (a) { a.classList.remove("hidden"); a.classList.add(a.classList.contains("mobile-link") ? "block" : "inline"); });
                 render();
+                openFromUrl();
                 if (window.lucide) lucide.createIcons();
             })
             .catch(function () {});
@@ -1549,12 +1645,34 @@
                 reorder([].slice.call(document.querySelectorAll('main > section')).filter(function(s){return R.indexOf(s.id)>-1}),function(s){return s.id},ord);
                 ['header nav','#mobile-menu'].forEach(function(sel){var c=document.querySelector(sel);if(!c)return;reorder([].slice.call(c.querySelectorAll('a[href^="#"]')).filter(function(a){return R.indexOf(a.getAttribute('href').slice(1))>-1}),function(a){return a.getAttribute('href').slice(1)},ord)});
             }
+            function okHref(u){return /^#[A-Za-z0-9_-]{1,40}$/.test(u)||/^(https?:\/\/|mailto:|tel:)[^\s<>"']{3,300}$/i.test(u)}
+            document.querySelectorAll('[data-href]').forEach(function(el){var u=T['link.'+el.getAttribute('data-href')];if(u&&okHref(u)){el.setAttribute('href',u);if(/^https?:/i.test(u)){el.setAttribute('target','_blank');el.setAttribute('rel','noopener noreferrer')}}});
             R.forEach(function(id){if(C['secao_'+id]==='false'){var s=document.getElementById(id);if(s)s.style.display='none';document.querySelectorAll('a[href="#'+id+'"]').forEach(function(a){a.style.display='none'})}});
             var W=String(C.whatsapp||'').replace(/\D/g,'');
             if(/^\d{10,15}$/.test(W)){function fix(a){var h=a&&a.getAttribute&&a.getAttribute('href')||'',m=/^https:\/\/wa\.me\/\d+(.*)$/.exec(h);if(m&&h!=='https://wa.me/'+W+m[1])a.setAttribute('href','https://wa.me/'+W+m[1])}
                 document.querySelectorAll('a[href^="https://wa.me/"]').forEach(fix);
                 ['click','auxclick','contextmenu','touchstart','focusin','mouseover'].forEach(function(ev){document.addEventListener(ev,function(e){var a=e.target.closest&&e.target.closest('a');if(a)fix(a)},true)})}
             document.dispatchEvent(new Event('m7config'));
+        }).catch(function(){});
+    })();
+    </script>
+    <!-- FAIXA DE CLIENTES (logos cadastrados no admin; sem cadastro, mantém os logos padrão) -->
+    <script>
+    (function(){
+        var U="https://uczeveakoanjboviggkd.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjemV2ZWFrb2FuamJvdmlnZ2tkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MDY1MjMsImV4cCI6MjExMDQ4MjUyM30.5UJAqNFr7DzLRmg_uACyaZH0RK6PL26dqEHR51vAQyc";
+        function safe(u){return /^img\/[A-Za-z0-9._-]{1,120}$/.test(u)||/^https:\/\//i.test(u)}
+        function mk(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
+        fetch(U+'/rest/v1/clientes?select=nome,imagem_url,fundo,link&ativo=eq.true&order=ordem.asc,atualizado_em.asc',{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():[]}).then(function(rows){
+            var track=document.querySelector('#clientes .cl-track');if(!track||!Array.isArray(rows))return;rows=rows.filter(function(r){return safe(r.imagem_url)});if(!rows.length)return;
+            var reps=Math.max(1,Math.ceil(12/rows.length));track.textContent='';
+            for(var g=0;g<2;g++){var ul=mk('ul','cl-group');if(g)ul.setAttribute('aria-hidden','true');
+                for(var k=0;k<reps;k++)rows.forEach(function(r){
+                    var li=mk('li','cl-tile'+(k?' cl-rep':'')+' flex items-center justify-center h-24 px-5 rounded-xl border shrink-0 '+(r.fundo==='escuro'?'bg-slate-900 border-slate-800':'bg-white border-slate-200'));
+                    var im=mk('img','h-[4.5rem] w-auto max-w-[18rem] object-contain');im.src=r.imagem_url;im.alt=g||k?'':(r.nome||'');im.loading='lazy';im.decoding='async';
+                    var l=(r.link&&/^https?:\/\//i.test(r.link))?r.link:'';
+                    if(l){var a=mk('a');a.href=l;a.target='_blank';a.rel='noopener noreferrer';if(g||k)a.tabIndex=-1;a.appendChild(im);li.appendChild(a)}else li.appendChild(im);
+                    ul.appendChild(li)});
+                track.appendChild(ul)}
         }).catch(function(){});
     })();
     </script>
