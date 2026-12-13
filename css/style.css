@@ -86,3 +86,7 @@
         /* Banners pequenos da loja: altura definida no admin (var --lb-h) */
         .lb-h { height: var(--lb-h, 112px); }
         @media (max-width: 639px) { .lb-h { height: min(var(--lb-h, 112px), 110px); } }
+
+        /* Botão flutuante do WhatsApp sobe quando a barra do carrinho está visível */
+        body.has-cart #wa-float { bottom: 8.25rem; }
+        @media (min-width: 640px) { body.has-cart #wa-float { bottom: 5.5rem; } }
