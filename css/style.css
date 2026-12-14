@@ -90,3 +90,10 @@
         /* Botão flutuante do WhatsApp sobe quando a barra do carrinho está visível */
         body.has-cart #wa-float { bottom: 8.25rem; }
         @media (min-width: 640px) { body.has-cart #wa-float { bottom: 5.5rem; } }
+
+        /* Descrição do card da loja: altura fixa com rolagem interna quando o texto é longo */
+        .m7-desc { max-height: 4.2em; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; white-space: pre-line; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; -webkit-overflow-scrolling: touch; }
+        .m7-desc::-webkit-scrollbar { width: 4px; }
+        .m7-desc::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .m7-desc:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 4px; }
+        @media (min-width: 640px) { .m7-desc { max-height: 5.2em; } }
