@@ -1112,7 +1112,7 @@
             const badge = `<span class="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 shadow-sm">${item.tag}</span>`;
             if (item.images && item.images.length) {
                 const multi = item.images.length > 1;
-                const slides = item.images.map((src, i) => `<img src="${src}" alt="${item.title} (foto ${i + 1} de ${item.images.length})" width="640" height="366" loading="lazy" decoding="async" class="eq-slide absolute inset-0 w-full h-full object-cover${i === 0 ? ' is-active' : ''}">`).join('');
+                const slides = item.images.map((src, i) => `<img src="${src}" alt="${item.title} (foto ${i + 1} de ${item.images.length})" width="640" height="366" loading="lazy" decoding="async" class="eq-slide absolute inset-0 w-full h-full object-contain${i === 0 ? ' is-active' : ''}">`).join('');
                 const dots = multi ? `<div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/70 backdrop-blur-sm">${item.images.map((_, i) => `<button type="button" class="eq-dot${i === 0 ? ' is-active' : ''}" aria-label="Ver foto ${i + 1} de ${item.images.length}"></button>`).join('')}</div>` : '';
                 return `<div class="eq-media relative h-56 bg-white border-b border-slate-100 overflow-hidden"${multi ? ' data-multi="1" role="group" aria-roledescription="carrossel" aria-label="Fotos de ' + item.title + '"' : ''}>${slides}${dots}</div>`;
             }
