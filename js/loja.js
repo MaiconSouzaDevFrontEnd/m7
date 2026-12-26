@@ -39,10 +39,9 @@
                 '<div class="p-2.5 sm:p-4 flex flex-col flex-1 gap-1">' +
                 (p.catName ? '<span class="self-start max-w-full truncate text-[9px] sm:text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">' + esc(p.catName) + "</span>" : "") +
                 '<h3 class="font-bold text-[13px] sm:text-base text-slate-900 leading-snug line-clamp-2 sm:min-h-[2.6em]">' + esc(p.name) + "</h3>" +
-                (p.desc ? '<p class="m7-desc text-slate-500 text-xs sm:text-sm leading-relaxed" tabindex="0" aria-label="Descrição do produto (role para ler tudo)">' + esc(p.desc) + "</p>" : "") +
                 '<div class="mt-auto pt-1.5"><div class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-none">' + (pr ? brl(p.price) : "Consulte") + "</div>" +
                 (pr ? '<div class="mt-0.5 text-[10px] sm:text-xs text-green-700 font-semibold leading-snug">' + parcTxt(p.price) + "</div>" : '<div class="mt-0.5 text-[11px] text-slate-500">Valor sob consulta</div>') +
-                '<button type="button" data-act="det" class="mt-1 inline-flex items-center min-h-[32px] text-xs font-semibold text-blue-700 hover:text-blue-900 underline underline-offset-2">Ver detalhes</button>' + buyBlock(p) + "</div></div></article>";
+                '<button type="button" data-act="det" class="mt-1 inline-flex items-center min-h-[32px] text-xs font-bold text-blue-700 hover:text-blue-900 underline underline-offset-2">CLIQUE PARA VER DETALHES</button>' + buyBlock(p) + "</div></div></article>";
         }
 
         function render() {
@@ -132,7 +131,7 @@
         $("cat-chips").addEventListener("click", function (e) { var b = e.target.closest("[data-cf]"); if (b) { cur = b.dataset.cf; render(); } });
 
         // ---- Detalhes do produto, compartilhar e link direto (?p=ID)
-        var pmId = null, pmFocus = null;
+        var pmId = null, pmFocus = null, zoomFocus = null;
         function pmUrl(id) { return location.origin + location.pathname + "?p=" + encodeURIComponent(id) + "#catalogo"; }
         function pmText(p) { return p.name + (p.price > 0 ? " — " + brl(p.price) : "") + "\nM7 Tecnologia & Segurança · Ribeirão Preto"; }
         function pmBuyRender() { var p = items.filter(function (x) { return x.id === pmId; })[0]; if (p) $("pm-buy").innerHTML = buyBlock(p); }
@@ -141,7 +140,11 @@
             pmId = id; pmFocus = document.activeElement;
             var imgs = p.imgs && p.imgs.length ? p.imgs : [PH], car = $("pm-car"), th = $("pm-thumbs"); car.textContent = ""; th.textContent = "";
             imgs.forEach(function (u, k) {
-                var im = mk("img", "w-full shrink-0 snap-center aspect-[4/3] object-contain bg-white"); im.src = u; im.alt = p.name + " (foto " + (k + 1) + " de " + imgs.length + ")"; im.decoding = "async"; car.appendChild(im);
+                var trigger = mk("button", "relative inline-flex w-full shrink-0 snap-center aspect-[4/3] cursor-zoom-in border-0 bg-white p-0"); trigger.type = "button"; trigger.setAttribute("aria-label", "Ampliar foto " + (k + 1) + " de " + imgs.length + " de " + p.name); trigger.setAttribute("aria-haspopup", "dialog");
+                var im = mk("img", "w-full h-full object-contain"); im.src = u; im.alt = ""; im.decoding = "async"; trigger.appendChild(im);
+                trigger.appendChild(mk("span", "absolute bottom-2 right-2 rounded-lg bg-slate-900/75 px-2.5 py-1.5 text-xs font-semibold text-white", "Ampliar imagem"));
+                trigger.addEventListener("click", function () { openZoom(u, p.name + " (foto " + (k + 1) + " de " + imgs.length + ")", trigger); });
+                car.appendChild(trigger);
                 if (imgs.length > 1) { var b = mk("button", "shrink-0 w-14 h-14 rounded-lg border-2 border-slate-200 overflow-hidden bg-white"); b.type = "button"; b.setAttribute("aria-label", "Ver foto " + (k + 1)); var t = mk("img", "w-full h-full object-cover"); t.src = u; t.alt = ""; b.appendChild(t); b.addEventListener("click", function () { car.scrollTo({ left: car.clientWidth * k, behavior: "smooth" }); }); th.appendChild(b); }
             });
             $("pm-prev").classList.toggle("hidden", imgs.length < 2); $("pm-next").classList.toggle("hidden", imgs.length < 2); car.scrollLeft = 0;
@@ -155,15 +158,29 @@
             try { history.replaceState(null, "", "?p=" + encodeURIComponent(id) + "#catalogo"); } catch (e) {}
             if (window.lucide) lucide.createIcons();
         }
+        function openZoom(src, alt, trigger) {
+            zoomFocus = trigger;
+            $("pm-zoom-img").src = src; $("pm-zoom-img").alt = alt;
+            $("pm-image-zoom").classList.remove("hidden"); $("pm-zoom-x").focus();
+        }
+        function closeZoom() {
+            if ($("pm-image-zoom").classList.contains("hidden")) return;
+            $("pm-image-zoom").classList.add("hidden"); $("pm-zoom-img").removeAttribute("src");
+            if (zoomFocus && zoomFocus.focus) zoomFocus.focus();
+            zoomFocus = null;
+        }
         function closeProd() {
             if ($("prod-modal").classList.contains("hidden")) return;
+            closeZoom();
             $("prod-modal").classList.add("hidden"); document.body.style.overflow = ""; pmId = null;
             try { history.replaceState(null, "", location.pathname + "#catalogo"); } catch (e) {}
             if (pmFocus && pmFocus.focus) pmFocus.focus();
         }
         $("pm-x").addEventListener("click", closeProd);
         $("pm-wrap").addEventListener("click", function (e) { var inside = e.composedPath ? e.composedPath().indexOf($("pm-box")) > -1 : !!e.target.closest("#pm-box"); if (!inside) closeProd(); });
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeProd(); });
+        $("pm-zoom-x").addEventListener("click", closeZoom);
+        $("pm-image-zoom").addEventListener("click", function (e) { if (e.target === $("pm-image-zoom")) closeZoom(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (!$("pm-image-zoom").classList.contains("hidden")) closeZoom(); else closeProd(); } });
         $("pm-prev").addEventListener("click", function () { $("pm-car").scrollBy({ left: -$("pm-car").clientWidth, behavior: "smooth" }); });
         $("pm-next").addEventListener("click", function () { $("pm-car").scrollBy({ left: $("pm-car").clientWidth, behavior: "smooth" }); });
         $("pm-buy").addEventListener("click", function (e) {

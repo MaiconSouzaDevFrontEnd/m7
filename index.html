@@ -517,6 +517,12 @@
                 </div>
             </div>
         </div>
+        <div id="pm-image-zoom" class="hidden fixed inset-0 z-[90] bg-slate-950/95 p-4" role="dialog" aria-modal="true" aria-label="Imagem ampliada do produto">
+            <button type="button" id="pm-zoom-x" aria-label="Fechar imagem ampliada" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl leading-none font-bold focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50">&times;</button>
+            <div class="w-full h-full flex items-center justify-center">
+                <img id="pm-zoom-img" class="max-w-full max-h-full object-contain" alt="">
+            </div>
+        </div>
         <!-- PAGAMENTO ONLINE (Mercado Pago) -->
         <div id="pay-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/70 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="pay-title">
             <div class="min-h-full flex items-center justify-center p-4">
