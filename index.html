@@ -42,7 +42,6 @@
      crossorigin="anonymous"></script>
     
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,31 +51,9 @@
     <!-- Lucide Icons CDN -->
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-                    },
-                    colors: {
-                        navy: {
-                            900: '#0f172a',
-                            800: '#1e293b',
-                            700: '#334155',
-                        },
-                        whatsapp: {
-                            500: '#25D366',
-                            600: '#1ebe5d',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/m7-config.js?v=20261214a"></script>
+    <link rel="stylesheet" href="css/tailwind.css?v=20261214a">
+    <link rel="stylesheet" href="css/style.css?v=20261214a">
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white">
 
@@ -173,35 +150,7 @@
                 <div id="ad-dots" class="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-2 py-1 rounded-full bg-slate-950/50"></div>
             </section>
         </div>
-        <script>
-        (function(){
-            var SB_URL="https://uczeveakoanjboviggkd.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjemV2ZWFrb2FuamJvdmlnZ2tkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MDY1MjMsImV4cCI6MjExMDQ4MjUyM30.5UJAqNFr7DzLRmg_uACyaZH0RK6PL26dqEHR51vAQyc";
-            var box=document.getElementById('ad-box'),slot=document.getElementById('ad-slot'),track=document.getElementById('ad-track'),dotsEl=document.getElementById('ad-dots');
-            var i=0,t=null,sl=[],dt=[],red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-            function safe(u,https){try{var x=new URL(u,location.href);if(x.protocol==='https:'||(!https&&x.protocol==='http:'))return x.href}catch(e){}return ''}
-            function show(n){var old=i;i=(n+sl.length)%sl.length;if(old===i)return;sl[old].classList.remove('is-active');sl[old].classList.add('is-prev');sl[i].classList.remove('is-prev');sl[i].classList.add('is-active');dt.forEach(function(d,k){d.classList.toggle('is-active',k===i)});setTimeout(function(){sl[old].classList.remove('is-prev')},1300)}
-            function stop(){clearInterval(t);t=null} function start(){if(!red&&sl.length>1&&!t)t=setInterval(function(){show(i+1)},6000)}
-            function init(){stop();i=0;sl=[].slice.call(track.querySelectorAll('.ad-slide'));dotsEl.textContent='';dt=[];if(sl.length<2){dotsEl.style.display='none';return}dotsEl.style.display='';sl.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.className='sr-dot'+(k===0?' is-active':'');b.setAttribute('aria-label','Ver anúncio '+(k+1));b.addEventListener('click',function(){show(k);stop();start()});dotsEl.appendChild(b);dt.push(b)});start()}
-            function mkVideo(src,poster,alt){var v=document.createElement('video');v.className='w-full h-full object-cover';v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.disablePictureInPicture=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('controlslist','nodownload noremoteplayback');v.setAttribute('aria-label',alt||'Vídeo de anúncio');if(poster)v.poster=poster;v.src=src;if(!red){v.autoplay=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}return v}
-            function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-            function build(list){track.textContent='';list.forEach(function(a,k){
-                var link=safe(a.link,false),img=safe(a.imagem_url,true),vid=safe(a.video_url,true),s;
-                if(vid||img){s=link?el('a','ad-slide'):el('div','ad-slide');if(link){s.href=link;s.target='_blank';s.rel='sponsored noopener noreferrer'}s.setAttribute('aria-label','Anúncio: '+(a.titulo||'patrocinado'));if(vid){s.appendChild(mkVideo(vid,img,a.titulo))}else{var im=el('img','w-full h-full object-cover');im.src=img;im.alt=a.titulo||'Anúncio';im.loading='lazy';im.decoding='async';s.appendChild(im)}}
-                else{s=el('div','ad-slide');var w=el('div','flex items-center justify-between gap-3 h-full px-4 sm:px-8 pb-4'),tx=el('div','min-w-0');tx.appendChild(el('p','font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1','Anúncio'));tx.appendChild(el('p','font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight',a.titulo||''));if(a.texto)tx.appendChild(el('p','hidden sm:block text-slate-300 text-sm mt-1',a.texto));w.appendChild(tx);
-                    if(link){var c=el('a','shrink-0 inline-flex items-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl shadow-md','Saiba mais');c.href=link;c.target='_blank';c.rel='sponsored noopener noreferrer';w.appendChild(c)}s.appendChild(w)}
-                s.setAttribute('role','group');if(k===0)s.classList.add('is-active');track.appendChild(s)})}
-            slot.addEventListener('mouseenter',stop);slot.addEventListener('mouseleave',start);slot.addEventListener('focusin',stop);slot.addEventListener('focusout',start);
-            document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
-            init();
-            var H={headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}};
-            Promise.all([fetch(SB_URL+'/rest/v1/config_site?select=chave,valor',H).then(function(r){return r.ok?r.json():[]}),fetch(SB_URL+'/rest/v1/anuncios?select=titulo,texto,imagem_url,video_url,link&ativo=eq.true&local=eq.topo&order=ordem.asc,atualizado_em.asc',H).then(function(r){return r.ok?r.json():[]})]).then(function(res){
-                var c={};(Array.isArray(res[0])?res[0]:[]).forEach(function(x){c[x.chave]=x.valor});
-                if(c.anuncios_visivel==='false'){box.classList.add('hidden');stop();return}
-                var h=parseInt(c.anuncios_altura,10);if(h>=64&&h<=360)slot.style.setProperty('--ad-h',h+'px');
-                if(Array.isArray(res[1])&&res[1].length){build(res[1]);init()}
-            }).catch(function(){});
-        })();
-        </script>
+        <script defer src="js/anuncios.js?v=20261214a"></script>
     </div>
 
     <main>
@@ -237,17 +186,7 @@
                             <p data-t="inicio.p9" class="mt-3 text-[11px] font-mono text-slate-500">responsável: Maicon Souza</p>
                         </div>
                     </div>
-                    <script>
-                    (function(){
-                        var r=document.getElementById('sr-card'),sl=r.querySelectorAll('.sr-slide'),tx=r.querySelectorAll('.sr-text'),dt=r.querySelectorAll('.sr-dot'),i=0,t=null;
-                        var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-                        function show(n){i=(n+sl.length)%sl.length;[sl,tx,dt].forEach(function(g){g.forEach(function(e,k){e.classList.toggle('is-active',k===i)})})}
-                        function stop(){clearInterval(t);t=null} function start(){if(!red&&!t)t=setInterval(function(){show(i+1)},4000)}
-                        dt.forEach(function(d,k){d.addEventListener('click',function(){show(k);stop();start()})});
-                        r.addEventListener('mouseenter',stop);r.addEventListener('mouseleave',start);r.addEventListener('focusin',stop);r.addEventListener('focusout',start);
-                        document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});start();
-                    })();
-                    </script>
+                    <script defer src="js/suporte.js?v=20261214a"></script>
                 </div>
             </div>
         </section>
@@ -270,6 +209,7 @@
                         <input id="cat-q" type="search" maxlength="60" autocomplete="off" placeholder="Buscar na loja (ex.: motor, câmera, controle)" aria-label="Buscar na loja" class="flex-1 min-w-0 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
                         <select id="cat-sort" aria-label="Ordenar produtos" class="border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white"><option value="rel">Relevância</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="az">Nome (A–Z)</option></select>
                     </div>
+                    <div id="cat-groups" class="hidden flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Departamentos da loja"></div>
                     <div id="cat-chips" class="hidden flex flex-wrap gap-2" role="group" aria-label="Divisões da loja"></div>
                 </div>
                 <p id="cat-count" class="text-sm text-slate-500 mb-4" aria-live="polite"></p>
@@ -491,14 +431,7 @@
                     </article>
                 </div>
             </div>
-            <script>
-            (function(){
-                var m=document.getElementById('fe-main'),t=document.querySelectorAll('.fe-thumb');
-                t.forEach(function(b){b.addEventListener('click',function(){m.src=b.getAttribute('data-fe-thumb');t.forEach(function(x){x.classList.replace('border-cyan-500','border-slate-200')});b.classList.replace('border-slate-200','border-cyan-500')})});
-                var box=document.getElementById('xpe-media'),sl=box.querySelectorAll('.eq-slide'),i=0,r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-                if(!r)setInterval(function(){sl[i].classList.remove('is-active');i=(i+1)%sl.length;sl[i].classList.add('is-active')},4000);
-            })();
-            </script>
+            <script defer src="js/acesso.js?v=20261214a"></script>
         </section>
 
         <!-- AUTOMAÇÃO DE PORTÕES -->
@@ -514,17 +447,7 @@
                     <div role="tablist" aria-label="Tipos de portão e cancela" class="flex flex-wrap gap-2 mb-7"><button type="button" role="tab" aria-selected="true" data-msg="https://wa.me/5516991780786?text=Ol%C3%A1%20Maicon%21%20Gostaria%20de%20or%C3%A7amento%20de%20Port%C3%A3o%20basculante%20F2000%20Plus." data-name="Portão basculante F2000 Plus" class="pt-tab is-active">BASCULANTE</button><button type="button" role="tab" aria-selected="false" data-msg="https://wa.me/5516991780786?text=Ol%C3%A1%20Maicon%21%20Gostaria%20de%20or%C3%A7amento%20de%20RUN%202000%20Condom%C3%ADnio." data-name="RUN 2000 Condomínio" class="pt-tab">DESLIZANTE</button><button type="button" role="tab" aria-selected="false" data-msg="https://wa.me/5516991780786?text=Ol%C3%A1%20Maicon%21%20Gostaria%20de%20or%C3%A7amento%20de%20Motor%20pivotante%20Golden%201500%20Plus%20%28Peccinin%29." data-name="Motor pivotante Golden 1500 Plus (Peccinin)" class="pt-tab">PIVOTANTE</button><button type="button" role="tab" aria-selected="false" data-msg="https://wa.me/5516991780786?text=Ol%C3%A1%20Maicon%21%20Gostaria%20de%20or%C3%A7amento%20de%20Cancela%20Peccinin%20Widem%203%20m." data-name="Cancela Peccinin Widem 3 m" class="pt-tab">CANCELA</button></div>
                     <a id="pt-cta" href="https://wa.me/5516991780786?text=Ol%C3%A1%20Maicon%21%20Gostaria%20de%20or%C3%A7amento%20de%20Port%C3%A3o%20basculante%20F2000%20Plus." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl shadow-md transition-all hover:-translate-y-0.5"><i data-lucide="message-circle" class="w-4 h-4 fill-current"></i><span data-t="portoes.span2">Orçamento deste modelo</span></a></div>
             </div>
-            <script>
-            (function(){
-                var box=document.getElementById('pt-box'),sl=box.querySelectorAll('.pt-slide'),tb=document.querySelectorAll('.pt-tab'),cap=document.getElementById('pt-cap'),cta=document.getElementById('pt-cta'),i=0,t=null;
-                var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-                function show(n){i=(n+sl.length)%sl.length;sl.forEach(function(e,k){e.classList.toggle('is-active',k===i)});tb.forEach(function(e,k){e.classList.toggle('is-active',k===i);e.setAttribute('aria-selected',k===i?'true':'false')});cap.textContent=tb[i].dataset.name;cta.href=tb[i].dataset.msg}
-                function stop(){clearInterval(t);t=null} function start(){if(!red&&!t)t=setInterval(function(){show(i+1)},4000)}
-                tb.forEach(function(b,k){b.addEventListener('click',function(){show(k);stop();start()})});
-                var sec=document.getElementById('portoes');sec.addEventListener('mouseenter',stop);sec.addEventListener('mouseleave',start);sec.addEventListener('focusin',stop);sec.addEventListener('focusout',start);
-                document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});start();
-            })();
-            </script>
+            <script defer src="js/portoes.js?v=20261214a"></script>
         </section>
 
         <!-- BANNER: SOLUÇÕES E PROJETOS INTELBRAS -->
@@ -815,11 +738,25 @@
 
                 <div class="rounded-3xl overflow-hidden shadow-md border border-slate-200 bg-white">
                     <iframe title="Mapa com a localização da M7 Tecnologia &amp; Segurança em Ribeirão Preto"
-                            src="https://www.google.com/maps/embed?pb=!4v1797358920273!6m8!1m7!1sgkRgKZH1aHDOhQRx-ALUoA!2m2!1d-21.16108924557856!2d-47.80752687506595!3f234.07535433070865!4f1.4468503937007853!5f0.4000000000000002"
-                            class="block w-full h-[280px] sm:h-[380px] lg:h-[480px] map-embed"
+                            src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d232.55008048571761!2d-47.80870710393884!3d-21.160304894649055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sanita%20garibaldi%20localidade%20nos%20campos%20eliseos!5e0!3m2!1spt-BR!2sbr!4v1794743433485!5m2!1spt-BR!2sbr"
+                            class="block w-full h-[320px] sm:h-[420px] map-embed"
                             allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 </div>
 
+                <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=-21.1603049,-47.8087071"
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition-colors">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span data-t="localizacao.span2">Como chegar</span>
+                    </a>
+                    <a href="https://wa.me/5516991780786?text=Ol%C3%A1%20Maicon!%20Vim%20pelo%20site%20da%20M7."
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl shadow-sm transition-colors">
+                        <i data-lucide="message-circle" class="w-4 h-4 fill-slate-950"></i>
+                        <span data-t="localizacao.span3">Falar no WhatsApp</span>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -912,694 +849,10 @@
     </a>
 
     <!-- SCRIPT DE APLICAÇÃO -->
-    <script>
-        // Dados dos Equipamentos Intelbras e Motores
-        const equipmentsData = [
-            {
-                id: 'camera-ip',
-                category: 'Segurança',
-                tag: 'Segurança & CFTV',
-                title: 'Câmeras IP Intelbras',
-                description: 'O futuro do monitoramento: melhor qualidade de imagem, inteligências que surpreendem e instalação mais simples do que parece. Do acessível ao superprofissional.',
-                highlights: ['Full HD', 'Visão Noturna', 'App Mobile'],
-                images: ['img/camera-ip-ambiente.webp', 'img/camera-ip-produto.webp'],
-                quoteLabel: 'Câmera IP Intelbras'
-            },
-            {
-                id: 'camera-multihd',
-                category: 'Segurança',
-                tag: 'Segurança & CFTV',
-                title: 'Câmeras Multi HD®',
-                description: 'Linha 4 em 1: instale e monitore com a tecnologia de sua escolha, com inteligências para profissionalizar o projeto.',
-                highlights: ['HDCVI', 'AHD', 'HDTVI', 'Analógica'],
-                images: ['img/camera-multihd.webp'],
-                quoteLabel: 'Câmeras Multi HD Intelbras'
-            },
-            {
-                id: 'camera-wifi',
-                category: 'Segurança',
-                tag: 'Segurança & CFTV',
-                title: 'Câmeras Wi-Fi (linha Mibo)',
-                description: 'Cuide da sua segurança dentro ou fora de casa, de qualquer lugar pelo smartphone: da instalação e gravação aos alertas de movimento.',
-                highlights: ['Controle pelo celular', 'Alerta de movimento', 'Gravação'],
-                images: ['img/camera-wifi.webp'],
-                quoteLabel: 'Câmeras Wi-Fi Mibo Intelbras'
-            },
-            {
-                id: 'simplay',
-                category: 'Segurança',
-                tag: 'Software de Monitoramento',
-                title: 'Intelbras S.I.M. Play',
-                description: 'Visualize as imagens de suas câmeras, ao vivo e sem complicações. Tudo em um software gratuito.',
-                highlights: ['Software gratuito', 'Visualizações favoritas', 'Exporta em MP4'],
-                images: ['img/simplay-notebook.webp', 'img/simplay-camera.webp', 'img/simplay-monitor.webp'],
-                quoteLabel: 'Software S.I.M. Play Intelbras'
-            },
-            {
-                id: 'nvd-intelbras',
-                category: 'Segurança',
-                tag: 'Armazenamento IP',
-                title: 'NVD Intelbras (Gravador de Vídeo em Rede)',
-                description: 'Central inteligente para gravação contínua das câmeras IP com alta capacidade de armazenamento, detecção de movimento e acesso remoto.',
-                highlights: ['Gravação 24/7', 'Gestão IP', 'Backup Seguro'],
-                image: 'img/produto-nvd.webp',
-                quoteLabel: 'NVD Intelbras (Gravador de Vídeo em Rede)'
-            },
-            {
-                id: 'xpe-3200-plus',
-                category: 'Segurança',
-                tag: 'Controle de Acesso',
-                title: 'XPE 3200 Plus IP',
-                description: 'Videoporteiro com reconhecimento facial e QR Code.',
-                highlights: ['Reconhecimento facial', 'QR Code', 'Videoporteiro IP'],
-                images: ['img/xpe-3200-frontal.webp', 'img/xpe-3200-perspectiva.webp'],
-                quoteLabel: 'Videoporteiro XPE 3200 Plus IP Intelbras'
-            },
-            {
-                id: 'motor_basculante',
-                category: 'Segurança',
-                tag: 'Automação de Portões',
-                title: 'Motor Automatizador Basculante de Alta Performance',
-                description: 'Abertura rápida, silenciosa e segura para portões basculantes residenciais e comerciais, com central eletrônica inteligente, fim de curso preciso e controles anticlonagem.',
-                highlights: ['Abertura rápida', 'Destravamento manual', 'Central com rampa suave'],
-                image: 'img/produto-motor-basculante.webp' ,
-                quoteLabel: 'Motor Automatizador Basculante de Alta Performance'
-            },
-            {
-                id: 'amt-2018-e-smart',
-                category: 'Segurança',
-                tag: 'Central de alarme monitorada',
-                title: 'AMT 2018 E SMART',
-                description: 'A central AMT 2018 E Smart agora conta com supervisionamento dos dispositivos sem fio, tornando a solução ainda mais segura.',
-                highlights: ['Sistema Smart', 'Monitorada', 'Supervisão sem fio'],
-                image: 'img/produto-amt-2018-e-smart.webp',
-                quoteLabel: 'Central de Alarme AMT 2018 E SMART Intelbras'
-            },
-            {
-                id: 'ivp-7000-smart-ex',
-                category: 'Segurança',
-                tag: 'Alarmes',
-                title: 'IVP 7000 SMART EX',
-                description: 'Sensor infravermelho sem fio externo.',
-                highlights: ['Infravermelho', 'Sem fio', 'Uso externo'],
-                images: ['img/ivp-7000-ambiente.webp', 'img/ivp-7000-produto.webp'],
-                quoteLabel: 'Sensor IVP 7000 SMART EX Intelbras'
-            },
-            {
-                id: 'roteador-intelbras',
-                category: 'Redes',
-                tag: 'Conectividade Wi-Fi',
-                title: 'Roteador Intelbras',
-                description: 'Sinal Wi-Fi estável e de alto alcance para escritórios e residências, suportando múltiplos dispositivos conectados sem quedas.',
-                highlights: ['Alta Velocidade', 'Sinal Estável', 'Controle de Banda'],
-                image: 'img/produto-roteador.webp',
-                quoteLabel: 'Roteador Intelbras'
-            },
-            {
-                id: 'switch-gerenciavel',
-                category: 'Redes',
-                tag: 'Infraestrutura de Rede',
-                title: 'Switch Gerenciável',
-                description: 'Tráfego de dados profissional com segmentação por VLANs, portas Gigabit e priorização inteligente para empresas e racks estruturados.',
-                highlights: ['Portas Gigabit', 'Gestão VLAN', 'Padrão Rack'],
-                image: 'img/produto-switch-gerenciavel.webp' ,
-                quoteLabel: 'Switch Gerenciável Intelbras'
-            },
-            {
-                id: 'rack-parede',
-                category: 'Redes',
-                tag: 'Infraestrutura',
-                title: 'Racks de Parede',
-                description: 'Proteja seus equipamentos e otimize a área útil utilizando os racks de parede montados e desmontados.',
-                highlights: ['Montados ou desmontados', 'Protege equipamentos', 'Otimiza espaço'],
-                images: ['img/rack-parede.webp'],
-                quoteLabel: 'Racks de Parede Intelbras'
-            },
-            {
-                id: 'rack-enterprise',
-                category: 'Redes',
-                tag: 'Data Center & Racks',
-                title: 'Rack Fechado Enterprise 44U 1160mm',
-                description: 'O Rack Fechado Enterprise (RFE) é ideal para DataCenters, oferecendo robustez e maior profundidade para acomodar servidores.',
-                highlights: ['44U', '1160 mm de profundidade', 'Ideal p/ DataCenter'],
-                image: 'img/produto-rack-44u.webp',
-                quoteLabel: 'Rack Fechado Enterprise 44U 1160mm'
-            },
-            {
-                id: 'radios-outdoor',
-                category: 'Redes',
-                tag: 'Enlace Ponto a Ponto',
-                title: 'Conexão Sem Fio (Par de Rádios Outdoor)',
-                description: 'Interliga matriz e filial, galpões ou câmeras remotas a longa distância sem precisar passar cabos, usando dois rádios externos.',
-                highlights: ['Longa Distância', 'Sem Cabos', 'Uso Externo (IP65)'],
-                image: 'img/produto-radios-outdoor.webp',
-                quoteLabel: 'Conexão Sem Fio (Par de Rádios Outdoor Intelbras)'
-            }
-        ];
-
-        // Lista de serviços para o orçamento rápido
-        const quoteServicesList = [
-            'Infraestrutura de Redes',
-            'Roteadores',
-            'Switches',
-            'Firewall',
-            'Suporte de TI',
-            'Backup',
-            'Servidor de Arquivos',
-            'Manutenção / Upgrade de Computador',
-            'Manutenção / Upgrade de Notebook',
-            'Câmeras IP / CFTV',
-            'Acesso às Câmeras pelo Celular',
-            'Alarme Residencial',
-            'Alarme Comercial',
-            'Cerca Elétrica',
-            'Concertina',
-            'Motores para Portões',
-            'Câmera IP Intelbras',
-            'NVD Intelbras (Gravador de Vídeo em Rede)',
-            'Motor Automatizador Basculante de Alta Performance',
-            'Central de Alarme AMT 2018 E SMART Intelbras',
-            'Câmeras Multi HD Intelbras',
-            'Câmeras Wi-Fi Mibo Intelbras',
-            'Software S.I.M. Play Intelbras',
-            'Videoporteiro XPE 3200 Plus IP Intelbras',
-            'Sensor IVP 7000 SMART EX Intelbras',
-            'Racks de Parede Intelbras',
-            'Roteador Intelbras',
-            'Switch Gerenciável Intelbras',
-            'Rack Fechado Enterprise 44U 1160mm',
-            'Conexão Sem Fio (Par de Rádios Outdoor Intelbras)'
-        ];
-
-        let selectedQuoteServices = ['Infraestrutura de Redes'];
-
-        // Mídia do card: uma foto, ou um bloco de fotos do mesmo tipo que alterna a cada 4s
-        function equipmentMedia(item) {
-            const badge = `<span class="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 shadow-sm">${item.tag}</span>`;
-            if (item.images && item.images.length) {
-                const multi = item.images.length > 1;
-                const slides = item.images.map((src, i) => `<img src="${src}" alt="${item.title} (foto ${i + 1} de ${item.images.length})" width="640" height="366" loading="lazy" decoding="async" class="eq-slide absolute inset-0 w-full h-full object-contain${i === 0 ? ' is-active' : ''}">`).join('');
-                const dots = multi ? `<div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/70 backdrop-blur-sm">${item.images.map((_, i) => `<button type="button" class="eq-dot${i === 0 ? ' is-active' : ''}" aria-label="Ver foto ${i + 1} de ${item.images.length}"></button>`).join('')}</div>` : '';
-                return `<div class="eq-media relative h-56 bg-white border-b border-slate-100 overflow-hidden"${multi ? ' data-multi="1" role="group" aria-roledescription="carrossel" aria-label="Fotos de ' + item.title + '"' : ''}>${slides}${dots}</div>`;
-            }
-            return `<div class="relative bg-white h-56 p-6 flex items-center justify-center border-b border-slate-100 overflow-hidden"><img src="${item.image}" alt="${item.title}" width="400" height="300" loading="lazy" decoding="async" class="max-h-40 max-w-full object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/400x300/f8fafc/0f172a?text=M7+Tecnologia'"></div>`;
-        }
-
-        // Alterna as fotos dos blocos a cada 4 segundos (pausa com mouse/foco; sem autoplay se o usuário reduz animações)
-        let eqTimers = [];
-        function initEquipmentCarousels(grid) {
-            eqTimers.forEach(clearInterval); eqTimers = [];
-            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            grid.querySelectorAll('.eq-media[data-multi]').forEach(box => {
-                const slides = [...box.querySelectorAll('.eq-slide')], dots = [...box.querySelectorAll('.eq-dot')];
-                let cur = 0, timer = null;
-                const show = n => {
-                    cur = (n + slides.length) % slides.length;
-                    slides.forEach((el, i) => el.classList.toggle('is-active', i === cur));
-                    dots.forEach((d, i) => { d.classList.toggle('is-active', i === cur); d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
-                };
-                const stop = () => { clearInterval(timer); timer = null; };
-                const start = () => { if (reduce || timer) return; timer = setInterval(() => show(cur + 1), 4000); eqTimers.push(timer); };
-                dots.forEach((d, i) => d.addEventListener('click', () => { show(i); stop(); start(); }));
-                box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', start);
-                box.addEventListener('focusin', stop); box.addEventListener('focusout', start);
-                start();
-            });
-        }
-
-
-        // ---- Conteúdo editável pelo admin (equipamentos e controle de acesso). Tudo vindo do banco é escapado/validado.
-        const M7_SB = { u: "https://uczeveakoanjboviggkd.supabase.co", k: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjemV2ZWFrb2FuamJvdmlnZ2tkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MDY1MjMsImV4cCI6MjExMDQ4MjUyM30.5UJAqNFr7DzLRmg_uACyaZH0RK6PL26dqEHR51vAQyc" };
-        const escH = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-        const unescH = (v) => String(v || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
-        function safeImg(u) { u = String(u || "").trim(); if (/^img\/[A-Za-z0-9._-]{1,120}$/.test(u)) return u; try { const x = new URL(u); if (x.protocol === "https:") return x.href; } catch (e) {} return ""; }
-        function mapEq(r) {
-            const imgs = (Array.isArray(r.imagens) ? r.imagens : []).map(safeImg).filter(Boolean).slice(0, 8);
-            return { id: String(r.id), category: r.categoria === "Redes" ? "Redes" : "Segurança", tag: escH(r.tag), title: escH(r.titulo), raw: String(r.titulo || ""), description: escH(r.descricao),
-                highlights: (Array.isArray(r.destaques) ? r.destaques : []).map((h) => escH(String(h).slice(0, 40))).slice(0, 8),
-                images: imgs.length ? imgs.map(escH) : ["img/logo-m7.svg"], quoteLabel: String(r.quote_label || r.titulo || "").replace(/[<>&"'`]/g, "").slice(0, 120) };
-        }
-        function acessoCard(it) {
-            const multi = it.images.length > 1;
-            const slides = it.images.map((s, i) => `<img src="${s}" alt="${it.title} (foto ${i + 1} de ${it.images.length})" width="640" height="366" loading="lazy" decoding="async" class="eq-slide absolute inset-0 w-full h-full object-contain${i === 0 ? " is-active" : ""}">`).join("");
-            const dots = multi ? `<div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/70 backdrop-blur-sm">${it.images.map((_, i) => `<button type="button" class="eq-dot${i === 0 ? " is-active" : ""}" aria-label="Ver foto ${i + 1} de ${it.images.length}"></button>`).join("")}</div>` : "";
-            const wa = "https://wa.me/5516991780786?text=" + encodeURIComponent("Olá Maicon! Gostaria de orçamento de " + it.raw + ".");
-            return `<article class="m7-card rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col"><div class="eq-media relative h-64 bg-white border-b border-slate-100"${multi ? ' data-multi="1"' : ""}>${slides}${dots}</div><div class="p-6 flex flex-col flex-1"><span class="text-blue-600 font-mono text-[11px] font-bold uppercase">${it.tag}</span><h3 class="font-display font-extrabold text-xl text-slate-900 mt-1 mb-2">${it.title}</h3><p class="text-slate-600 text-sm mb-5">${it.description}</p>${it.highlights.length ? `<div class="flex flex-wrap gap-2 mb-5">${it.highlights.map((h) => `<span class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-lg">${h}</span>`).join("")}</div>` : ""}<div class="mt-auto"><a href="${wa}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl shadow-md transition-all hover:-translate-y-0.5">Orçamento de ${it.title}</a></div></div></article>`;
-        }
-        async function loadContent() {
-            try {
-                const r = await fetch(M7_SB.u + "/rest/v1/equipamentos?select=*&ativo=eq.true&order=ordem.asc,atualizado_em.asc", { headers: { apikey: M7_SB.k, Authorization: "Bearer " + M7_SB.k } });
-                if (!r.ok) return;
-                const rows = await r.json(); if (!Array.isArray(rows) || !rows.length) return;
-                const eq = rows.filter((x) => x.secao !== "acesso").map(mapEq), ac = rows.filter((x) => x.secao !== "equipamentos").map(mapEq);
-                if (eq.length) {
-                    equipmentsData.length = 0; eq.forEach((x) => equipmentsData.push(x));
-                    eq.forEach((x) => { if (x.quoteLabel && quoteServicesList.indexOf(x.quoteLabel) < 0) quoteServicesList.push(x.quoteLabel); });
-                    renderEquipments("Todos"); renderQuoteCheckboxes();
-                }
-                if (ac.length) {
-                    const g = document.getElementById("acesso-grid");
-                    if (g) { g.innerHTML = ac.map(acessoCard).join(""); initEquipmentCarousels(document); }
-                }
-            } catch (e) { /* mantém o conteúdo padrão do site */ }
-        }
-
-        // Renderiza os cards de equipamentos
-        function renderEquipments(filter = 'Todos') {
-            const grid = document.getElementById('equipments-grid');
-            const filtered = filter === 'Todos' 
-                ? equipmentsData 
-                : equipmentsData.filter(item => item.category === filter);
-
-            grid.innerHTML = filtered.map(item => `
-                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl border border-slate-200/90 transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        ${equipmentMedia(item)}
-
-                        <div class="p-6 pb-4">
-                            <span class="inline-flex items-center text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 mb-2.5">${item.tag}</span>
-                            <h3 class="font-extrabold text-lg sm:text-xl text-slate-900 mb-2.5 leading-snug">${item.title}</h3>
-                            <p class="text-slate-600 text-sm leading-relaxed mb-5">${item.description}</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                ${item.highlights.map(h => `
-                                    <span class="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-lg">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600 shrink-0"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                                        ${h}
-                                    </span>
-                                `).join('')}
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="px-6 pb-6 pt-2 flex flex-col sm:flex-row gap-2.5">
-                        <a href="https://wa.me/5516991780786?text=${encodeURIComponent(`Olá Maicon! Gostaria de cotação para: *${item.title}*.`)}" 
-                           target="_blank" rel="noopener noreferrer"
-                           class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-slate-950 font-bold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-sm transition-all">
-                            <i data-lucide="message-circle" class="w-4 h-4 fill-slate-950 shrink-0"></i>
-                            <span>Cotar no WhatsApp</span>
-                        </a>
-
-                        <button type="button" data-add-quote="${item.id}"
-                                class="inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs py-3 px-3.5 rounded-xl transition-colors cursor-pointer"
-                                title="Incluir na solicitação de orçamento">
-                            <span>Incluir no Orçamento</span>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-
-            grid.querySelectorAll('button[data-add-quote]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const item = equipmentsData.find(i => i.id === btn.dataset.addQuote);
-                    if (item) addEquipmentToQuote(item.quoteLabel);
-                });
-            });
-
-            initEquipmentCarousels(grid);
-            if (window.lucide) lucide.createIcons();
-        }
-
-        // Filtro de equipamentos
-        function filterEquipments(category) {
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                if(btn.dataset.filter === category) {
-                    btn.className = "filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-md transition-all cursor-pointer";
-                } else {
-                    btn.className = "filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-blue-600 transition-all cursor-pointer";
-                }
-            });
-            renderEquipments(category);
-        }
-
-        // Renderiza checkboxes do orçamento
-        function renderQuoteCheckboxes() {
-            const container = document.getElementById('services-checkboxes');
-            container.innerHTML = quoteServicesList.map(service => {
-                const isSelected = selectedQuoteServices.includes(service);
-                return `
-                    <button type="button" data-service="${service}" aria-pressed="${isSelected}"
-                            class="flex items-center gap-3 p-3.5 rounded-xl border text-left text-sm font-medium transition-all cursor-pointer ${
-                                isSelected ? 'bg-blue-50 border-blue-600 text-blue-900 shadow-sm' : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300'
-                            }">
-                        <div class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-colors ${
-                            isSelected ? 'bg-blue-600 text-white' : 'bg-white border border-slate-300'
-                        }">
-                            ${isSelected ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
-                        </div>
-                        <span>${service}</span>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function toggleQuoteService(service) {
-            if (selectedQuoteServices.includes(service)) {
-                selectedQuoteServices = selectedQuoteServices.filter(s => s !== service);
-            } else {
-                selectedQuoteServices.push(service);
-            }
-            renderQuoteCheckboxes();
-        }
-
-        function addEquipmentToQuote(label) {
-            if (!selectedQuoteServices.includes(label)) {
-                selectedQuoteServices.push(label);
-            }
-            renderQuoteCheckboxes();
-            const section = document.getElementById('orcamento');
-            section.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function sendQuickQuote(e) {
-            e.preventDefault();
-            const clientName = document.getElementById('clientName').value.trim();
-            const clientType = document.getElementById('clientType').value;
-            const details = document.getElementById('details').value.trim();
-
-            const servicesText = selectedQuoteServices.length > 0
-                ? selectedQuoteServices.map(s => `• ${s}`).join('\n')
-                : '• Orçamento Geral';
-
-            const message = [
-                `Olá Maicon! Vim pelo site da *M7 Tecnologia & Segurança* e gostaria de solicitar um orçamento.`,
-                clientName ? `*Nome:* ${clientName}` : null,
-                `*Local:* ${clientType}`,
-                `\n*Serviços de interesse:*\n${servicesText}`,
-                details ? `\n*Detalhes:* ${details}` : null
-            ].filter(Boolean).join('\n');
-
-            window.open(`https://wa.me/5516991780786?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
-        }
-
-        // Inicialização
-        document.addEventListener('DOMContentLoaded', () => {
-            if (window.lucide) lucide.createIcons();
-            renderEquipments('Todos');
-            renderQuoteCheckboxes();
-            loadContent();
-
-            // Menu mobile toggle
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
-
-            const setMenu = (open) => {
-                mobileMenu.classList.toggle('hidden', !open);
-                mobileMenuBtn.setAttribute('aria-expanded', String(open));
-                mobileMenuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-            };
-
-            mobileMenuBtn.addEventListener('click', () => {
-                setMenu(mobileMenu.classList.contains('hidden'));
-            });
-
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', () => setMenu(false));
-            });
-
-            // Fecha o menu ao clicar/tocar fora dele, ao apertar Esc ou ao voltar para a tela grande
-            document.addEventListener('pointerdown', (e) => {
-                if (mobileMenu.classList.contains('hidden')) return;
-                if (mobileMenu.contains(e.target) || mobileMenuBtn.contains(e.target)) return;
-                setMenu(false);
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) { setMenu(false); mobileMenuBtn.focus(); }
-            });
-            window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
-
-            // Seleção de serviços do orçamento (delegação de eventos)
-            document.getElementById('services-checkboxes').addEventListener('click', (e) => {
-                const btn = e.target.closest('button[data-service]');
-                if (btn) toggleQuoteService(btn.dataset.service);
-            });
-        });
-    </script>
-    <script>
-    // Catálogo de preços: lê os produtos do Supabase (editados pelo admin-m7.html)
-    (function () {
-        // PREENCHA com os dados do Supabase (Project Settings → API). A chave anon é pública por natureza.
-        var SB_URL = "https://uczeveakoanjboviggkd.supabase.co", SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjemV2ZWFrb2FuamJvdmlnZ2tkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MDY1MjMsImV4cCI6MjExMDQ4MjUyM30.5UJAqNFr7DzLRmg_uACyaZH0RK6PL26dqEHR51vAQyc";
-        var NUM = "5516991780786", items = [], cats = [], cur = "all", wa = NUM;
-        var $ = function (i) { return document.getElementById(i); };
-        var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-        var brl = function (n) { return Number(n).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
-        var PH = "https://placehold.co/600x450/f8fafc/0f172a?text=M7+Tecnologia";
-
-        var cart = {}, q = "", sortBy = "rel", PMIN = 50, PMAX = 12, PMODE = "auto", PFIX = 1;
-        function parc(v) { if (PMODE === "avista") return 1; if (PMODE === "fixo") return PFIX; return Math.max(1, Math.min(PMAX, Math.floor((v || 0) / PMIN))); }
-        function parcTxt(v) { var n = parc(v); return n > 1 ? "em até " + n + "x no cartão · Pix · boleto" : "Pix, boleto ou cartão à vista"; }
-        function qty(id) { return cart[id] || 0; }
-        function setQty(id, n) { n = Math.max(0, Math.min(20, n)); if (n) cart[id] = n; else delete cart[id]; }
-        function nz(x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
-        function safeUrl(u, https) { try { var x = new URL(u, location.href); if (x.protocol === "https:" || (!https && x.protocol === "http:")) return x.href; } catch (e) {} return ""; }
-        function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-        var STEP = 'w-9 h-9 text-lg font-bold text-blue-700 hover:bg-blue-50';
-
-        var IC = {
-            cart: '<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>',
-            trash: '<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M10 11v6M14 11v6"/></svg>'
-        };
-        function buyBlock(p) {
-            var n = qty(p.id), pr = p.price > 0;
-            if (n === 0) return '<button type="button" data-act="add" class="mt-2.5 w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl font-bold text-[13px] sm:text-sm bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white shadow-sm transition-colors">' + IC.cart + '<span class="sm:hidden">' + (pr ? "Adicionar" : "Orçar") + '</span><span class="hidden sm:inline">' + (pr ? "Adicionar ao carrinho" : "Adicionar ao orçamento") + "</span></button>";
-            return '<div class="mt-2.5 flex items-center gap-2"><div class="flex flex-1 items-center justify-between border-2 border-blue-600 rounded-xl overflow-hidden"><button type="button" data-act="dec" aria-label="Diminuir quantidade" class="w-10 h-10 text-lg font-bold text-blue-700 hover:bg-blue-50 active:bg-blue-100">−</button><span class="font-bold text-slate-900" aria-live="polite">' + n + '</span><button type="button" data-act="inc" aria-label="Aumentar quantidade" class="w-10 h-10 text-lg font-bold text-blue-700 hover:bg-blue-50 active:bg-blue-100">+</button></div>' +
-                '<button type="button" data-act="rm" aria-label="Remover do carrinho" title="Remover" class="w-10 h-10 shrink-0 inline-flex items-center justify-center rounded-xl border-2 border-slate-200 text-slate-500 hover:text-red-600 hover:border-red-300 transition-colors">' + IC.trash + "</button></div>" +
-                (pr ? '<div class="mt-1.5 text-[11px] sm:text-xs text-slate-500">' + n + " × " + brl(p.price) + " = <b class=\"text-slate-800\">" + brl(p.price * n) + "</b></div>" : "");
-        }
-        function card(p) {
-            var im = p.imgs && p.imgs.length ? p.imgs : [PH], n = qty(p.id), pr = p.price > 0;
-            return '<article data-id="' + esc(p.id) + '" class="group bg-white rounded-2xl overflow-hidden border ' + (n ? "border-blue-500 ring-2 ring-blue-100" : "border-slate-200") + ' shadow-sm hover:shadow-xl transition-shadow flex flex-col">' +
-                '<div class="relative bg-slate-50"><div class="cat-car flex overflow-x-auto snap-x snap-mandatory">' +
-                im.map(function (s) { return '<img src="' + esc(s) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" class="w-full shrink-0 snap-center aspect-[4/3] object-cover">'; }).join("") + "</div>" +
-                (im.length > 1 ? '<button type="button" data-d="-1" aria-label="Foto anterior" class="absolute left-1.5 top-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-900/60 text-white text-lg leading-none">‹</button><button type="button" data-d="1" aria-label="Próxima foto" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-900/60 text-white text-lg leading-none">›</button>' : "") + "</div>" +
-                '<div class="p-2.5 sm:p-4 flex flex-col flex-1 gap-1">' +
-                (p.catName ? '<span class="self-start max-w-full truncate text-[9px] sm:text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">' + esc(p.catName) + "</span>" : "") +
-                '<h3 class="font-bold text-[13px] sm:text-base text-slate-900 leading-snug line-clamp-2 sm:min-h-[2.6em]">' + esc(p.name) + "</h3>" +
-                (p.desc ? '<p class="m7-desc text-slate-500 text-xs sm:text-sm leading-relaxed" tabindex="0" aria-label="Descrição do produto (role para ler tudo)">' + esc(p.desc) + "</p>" : "") +
-                '<div class="mt-auto pt-1.5"><div class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-none">' + (pr ? brl(p.price) : "Consulte") + "</div>" +
-                (pr ? '<div class="mt-0.5 text-[10px] sm:text-xs text-green-700 font-semibold leading-snug">' + parcTxt(p.price) + "</div>" : '<div class="mt-0.5 text-[11px] text-slate-500">Valor sob consulta</div>') +
-                '<button type="button" data-act="det" class="mt-1 inline-flex items-center min-h-[32px] text-xs font-semibold text-blue-700 hover:text-blue-900 underline underline-offset-2">Ver detalhes</button>' + buyBlock(p) + "</div></div></article>";
-        }
-
-        function render() {
-            window.M7_ITEMS = items;
-            var ci = {}; cats.forEach(function (c, k) { ci[c.id] = k; });
-            var base = items.filter(function (p) { return (cur === "all" || (p.cat || "none") === cur) && (!q || nz(p.name + " " + p.desc + " " + p.catName).indexOf(nz(q)) > -1); });
-            var shown = base.slice();
-            if (sortBy === "rel") shown.sort(function (a, b) { return (ci[a.cat] === undefined ? 999 : ci[a.cat]) - (ci[b.cat] === undefined ? 999 : ci[b.cat]); });
-            else if (sortBy === "az") shown.sort(function (a, b) { return a.name.localeCompare(b.name, "pt-BR"); });
-            else shown.sort(function (a, b) { var x = a.price > 0 ? a.price : 1e12, y = b.price > 0 ? b.price : 1e12; return sortBy === "menor" ? x - y : (b.price || 0) - (a.price || 0); });
-            var tabs = cats.filter(function (c) { return items.some(function (p) { return p.cat === c.id; }); }).map(function (c) { return [c.id, c.nome]; });
-            if (tabs.length && items.some(function (p) { return !ci.hasOwnProperty(p.cat); })) tabs.push(["none", "Outros"]);
-            $("cat-chips").classList.toggle("hidden", !tabs.length);
-            $("cat-chips").innerHTML = tabs.length ? [["all", "Todos"]].concat(tabs).map(function (t) { var on = cur === t[0]; return '<button type="button" data-cf="' + esc(t[0]) + '" aria-pressed="' + on + '" class="px-4 py-2 rounded-full text-sm font-bold border-2 transition-colors ' + (on ? "bg-blue-600 border-blue-600 text-white" : "bg-white border-slate-300 text-slate-700 hover:border-blue-500") + '">' + esc(t[1]) + "</button>"; }).join("") : "";
-            $("cat-count").textContent = shown.length + (shown.length === 1 ? " produto" : " produtos");
-            var blocks = cur === "all" && tabs.length && sortBy === "rel" && !q, last = "~", html = "";
-            shown.forEach(function (p) {
-                if (blocks && (p.cat || "none") !== last) {
-                    last = p.cat || "none";
-                    var n = shown.filter(function (x) { return (x.cat || "none") === last; }).length;
-                    html += '<h3 class="col-span-full flex items-center gap-3 mt-4 first:mt-0 text-lg sm:text-xl font-extrabold text-slate-900"><span class="w-1.5 h-6 rounded bg-blue-600"></span>' + esc(p.catName || "Outros") + '<span class="text-sm font-semibold text-slate-500">(' + n + ")</span></h3>";
-                }
-                html += card(p);
-            });
-            $("cat-grid").innerHTML = html || '<p class="col-span-full text-center text-slate-500 py-10">Nenhum produto encontrado. Tente outra busca ou fale com a M7 pelo WhatsApp.</p>';
-            var its = items.filter(function (p) { return qty(p.id) > 0; }), un = its.reduce(function (a, p) { return a + qty(p.id); }, 0);
-            $("cat-bar").classList.toggle("hidden", !its.length); document.body.classList.toggle("has-cart", its.length > 0);
-            $("cat-cnt").textContent = "Carrinho: " + un + (un === 1 ? " unidade" : " unidades") + " · " + its.length + (its.length === 1 ? " produto" : " produtos");
-            var t = its.reduce(function (a, p) { return a + (p.price || 0) * qty(p.id); }, 0);
-            $("cat-tot").textContent = t > 0 ? "Subtotal: " + brl(t) : "";
-            var msg = "Olá Maicon! Gostaria de cotação dos itens do carrinho da loja:\n" +
-                its.map(function (p) { return "• " + qty(p.id) + "× " + p.name + (p.price > 0 ? " – " + brl(p.price) + " cada" : ""); }).join("\n") +
-                (t > 0 ? "\nSubtotal: " + brl(t) : "");
-            $("cat-wa").href = "https://wa.me/" + String(wa).replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
-        }
-
-        // Pequenos banners de propaganda da loja (cadastrados e configurados no admin; imagem ou vídeo SEM áudio)
-        var bannerList = null;
-        function mkVideo(src, poster, alt) {
-            var v = document.createElement("video"); v.className = "w-full h-full object-cover";
-            v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = "metadata"; v.disablePictureInPicture = true;
-            v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("controlslist", "nodownload noremoteplayback"); v.setAttribute("aria-label", alt || "Vídeo de anúncio");
-            if (poster) v.poster = poster; v.src = src;
-            if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { v.autoplay = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-            return v;
-        }
-        function renderBanners(list) {
-            var C = window.M7_CFG || {}, T = window.M7_TXT || {}, box = $("cat-banners"); box.textContent = "";
-            var wl = "https://wa.me/" + NUM + "?text=" + encodeURIComponent("Olá Maicon! Tenho interesse em anunciar na loja da M7.");
-            var has = Array.isArray(list) && list.length;
-            var arr = has ? list : (C.loja_convite_visivel === "false" ? [] : [
-                { titulo: T["loja.convite1.titulo"] || "Anuncie aqui", texto: T["loja.convite1.texto"] || "Seu banner na loja da M7", link: wl, ph: 1 },
-                { titulo: T["loja.convite2.titulo"] || "Espaço para promoção", texto: T["loja.convite2.texto"] || "Divulgue sua marca para quem compra tecnologia", link: wl, ph: 1 }]);
-            arr = arr.slice(0, 3);
-            box.classList.toggle("hidden", C.loja_banners_visivel === "false" || !arr.length);
-            var h = parseInt(C.loja_banners_altura, 10); box.style.setProperty("--lb-h", (h >= 64 && h <= 240 ? h : 112) + "px");
-            arr.forEach(function (a) {
-                var link = safeUrl(a.link, false), img = safeUrl(a.imagem_url, true), vid = safeUrl(a.video_url, true), el = link ? mk("a") : mk("div");
-                el.className = "lb-h relative block rounded-2xl overflow-hidden border " + (a.ph ? "border-dashed border-slate-300 bg-white" : "border-slate-200 bg-slate-900");
-                if (link) { el.href = link; el.target = "_blank"; el.rel = "sponsored noopener noreferrer"; }
-                if (vid) el.appendChild(mkVideo(vid, img, a.titulo));
-                else if (img) { var im = mk("img", "w-full h-full object-cover"); im.src = img; im.alt = a.titulo || "Anúncio"; im.loading = "lazy"; im.decoding = "async"; el.appendChild(im); }
-                else { var w = mk("div", "h-full flex flex-col justify-center px-4 sm:px-5"); w.appendChild(mk("p", "font-mono text-[10px] font-bold uppercase tracking-wider " + (a.ph ? "text-slate-400" : "text-cyan-300"), a.ph ? "Publicidade" : "Anúncio")); w.appendChild(mk("p", "font-extrabold text-base sm:text-lg leading-tight " + (a.ph ? "text-slate-700" : "text-white"), a.titulo || "")); if (a.texto) w.appendChild(mk("p", "text-xs mt-0.5 " + (a.ph ? "text-slate-500" : "text-slate-300"), a.texto)); el.appendChild(w); }
-                box.appendChild(el);
-            });
-        }
-        document.addEventListener("m7config", function () { if (bannerList !== null) renderBanners(bannerList); });
-
-        $("cat-chips").addEventListener("click", function (e) { var b = e.target.closest("[data-cf]"); if (b) { cur = b.dataset.cf; render(); } });
-
-        // ---- Detalhes do produto, compartilhar e link direto (?p=ID)
-        var pmId = null, pmFocus = null;
-        function pmUrl(id) { return location.origin + location.pathname + "?p=" + encodeURIComponent(id) + "#catalogo"; }
-        function pmText(p) { return p.name + (p.price > 0 ? " — " + brl(p.price) : "") + "\nM7 Tecnologia & Segurança · Ribeirão Preto"; }
-        function pmBuyRender() { var p = items.filter(function (x) { return x.id === pmId; })[0]; if (p) $("pm-buy").innerHTML = buyBlock(p); }
-        function openProd(id) {
-            var p = items.filter(function (x) { return x.id === id; })[0]; if (!p) return;
-            pmId = id; pmFocus = document.activeElement;
-            var imgs = p.imgs && p.imgs.length ? p.imgs : [PH], car = $("pm-car"), th = $("pm-thumbs"); car.textContent = ""; th.textContent = "";
-            imgs.forEach(function (u, k) {
-                var im = mk("img", "w-full shrink-0 snap-center aspect-[4/3] object-contain bg-white"); im.src = u; im.alt = p.name + " (foto " + (k + 1) + " de " + imgs.length + ")"; im.decoding = "async"; car.appendChild(im);
-                if (imgs.length > 1) { var b = mk("button", "shrink-0 w-14 h-14 rounded-lg border-2 border-slate-200 overflow-hidden bg-white"); b.type = "button"; b.setAttribute("aria-label", "Ver foto " + (k + 1)); var t = mk("img", "w-full h-full object-cover"); t.src = u; t.alt = ""; b.appendChild(t); b.addEventListener("click", function () { car.scrollTo({ left: car.clientWidth * k, behavior: "smooth" }); }); th.appendChild(b); }
-            });
-            $("pm-prev").classList.toggle("hidden", imgs.length < 2); $("pm-next").classList.toggle("hidden", imgs.length < 2); car.scrollLeft = 0;
-            $("pm-cat").textContent = p.catName || ""; $("pm-cat").classList.toggle("hidden", !p.catName);
-            $("pm-title").textContent = p.name; $("pm-price").textContent = p.price > 0 ? brl(p.price) : "Consulte";
-            $("pm-parc").textContent = p.price > 0 ? parcTxt(p.price) : "Valor sob consulta";
-            $("pm-desc").textContent = p.desc || ""; $("pm-desc").classList.toggle("hidden", !p.desc);
-            $("pm-wa").href = "https://wa.me/" + String(wa).replace(/\D/g, "") + "?text=" + encodeURIComponent("Olá Maicon! Tenho interesse em: " + p.name + (p.price > 0 ? " (" + brl(p.price) + ")" : "") + "\n" + pmUrl(id));
-            $("pm-msg").textContent = ""; pmBuyRender();
-            $("prod-modal").classList.remove("hidden"); document.body.style.overflow = "hidden"; $("pm-x").focus();
-            try { history.replaceState(null, "", "?p=" + encodeURIComponent(id) + "#catalogo"); } catch (e) {}
-            if (window.lucide) lucide.createIcons();
-        }
-        function closeProd() {
-            if ($("prod-modal").classList.contains("hidden")) return;
-            $("prod-modal").classList.add("hidden"); document.body.style.overflow = ""; pmId = null;
-            try { history.replaceState(null, "", location.pathname + "#catalogo"); } catch (e) {}
-            if (pmFocus && pmFocus.focus) pmFocus.focus();
-        }
-        $("pm-x").addEventListener("click", closeProd);
-        $("pm-wrap").addEventListener("click", function (e) { var inside = e.composedPath ? e.composedPath().indexOf($("pm-box")) > -1 : !!e.target.closest("#pm-box"); if (!inside) closeProd(); });
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeProd(); });
-        $("pm-prev").addEventListener("click", function () { $("pm-car").scrollBy({ left: -$("pm-car").clientWidth, behavior: "smooth" }); });
-        $("pm-next").addEventListener("click", function () { $("pm-car").scrollBy({ left: $("pm-car").clientWidth, behavior: "smooth" }); });
-        $("pm-buy").addEventListener("click", function (e) {
-            var a = e.target.closest("[data-act]"); if (!a || !pmId) return; var n = qty(pmId);
-            if (a.dataset.act === "add") setQty(pmId, 1); else if (a.dataset.act === "inc") setQty(pmId, n + 1); else if (a.dataset.act === "dec") setQty(pmId, n - 1); else if (a.dataset.act === "rm") setQty(pmId, 0);
-            render(); pmBuyRender();
-        });
-        function pmFallback(p) { window.open("https://wa.me/?text=" + encodeURIComponent(pmText(p) + "\n" + pmUrl(p.id)), "_blank", "noopener"); }
-        $("pm-copy").addEventListener("click", function () {
-            var u = pmUrl(pmId), ok = function () { $("pm-msg").textContent = "Link copiado!"; };
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok).catch(function () { $("pm-msg").textContent = u; }); else $("pm-msg").textContent = u;
-        });
-        $("pm-share").addEventListener("click", async function () {
-            var p = items.filter(function (x) { return x.id === pmId; })[0]; if (!p) return;
-            var data = { title: p.name, text: pmText(p) + "\n" + pmUrl(p.id) };
-            try {
-                var u = p.imgs && p.imgs[0];
-                if (u && navigator.canShare) {
-                    var b = await (await fetch(u)).blob(), ext = (b.type.split("/")[1] || "jpg").replace("jpeg", "jpg").slice(0, 4), f = new File([b], "produto-m7." + ext, { type: b.type || "image/jpeg" });
-                    if (navigator.canShare({ files: [f] })) data.files = [f];
-                }
-            } catch (e) { /* compartilha sem a foto */ }
-            if (navigator.share) { try { await navigator.share(data); } catch (e) { if (e && e.name !== "AbortError") pmFallback(p); } return; }
-            pmFallback(p);
-        });
-        function openFromUrl() { var id = new URLSearchParams(location.search).get("p"); if (id && items.some(function (x) { return x.id === id; })) openProd(id); }
-
-        $("cat-clear").addEventListener("click", function () { if (!confirm("Esvaziar o carrinho?")) return; cart = {}; render(); if (pmId) pmBuyRender(); });
-        $("cat-q").addEventListener("input", function () { q = this.value.slice(0, 60); render(); });
-        $("cat-sort").addEventListener("change", function () { sortBy = this.value; render(); });
-        $("cat-grid").addEventListener("click", function (e) {
-            var c = e.target.closest("article"); if (!c) return;
-            var d = e.target.closest("[data-d]");
-            if (d) { var car = c.querySelector(".cat-car"); car.scrollBy({ left: car.clientWidth * Number(d.dataset.d), behavior: "smooth" }); return; }
-            var a = e.target.closest("[data-act]");
-            if (!a) { if (!e.target.closest("button,a")) openProd(c.dataset.id); return; }
-            var id = c.dataset.id, n = qty(id);
-            if (a.dataset.act === "det") { openProd(id); return; }
-            if (a.dataset.act === "add") setQty(id, 1); else if (a.dataset.act === "inc") setQty(id, n + 1); else if (a.dataset.act === "dec") setQty(id, n - 1); else if (a.dataset.act === "rm") setQty(id, 0);
-            render();
-        });
-
-        var H = { headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY } };
-        fetch(SB_URL + "/rest/v1/config_site?select=chave,valor&chave=in.(parcela_minima,parcelas_max,parcelas_modo,parcelas_fixas)", H).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) { (Array.isArray(rows) ? rows : []).forEach(function (x) { var n = Number(x.valor); if (x.chave === "parcela_minima" && n >= 1) PMIN = n; if (x.chave === "parcelas_max" && n >= 1 && n <= 12) PMAX = n; if (x.chave === "parcelas_fixas" && n >= 1 && n <= 12) PFIX = n; if (x.chave === "parcelas_modo" && ["auto", "fixo", "avista"].indexOf(x.valor) > -1) PMODE = x.valor; }); if (items.length) render(); }).catch(function () {});
-        fetch(SB_URL + "/rest/v1/anuncios?select=titulo,texto,imagem_url,video_url,link&ativo=eq.true&local=eq.catalogo&order=ordem.asc", H).then(function (r) { return r.ok ? r.json() : []; }).then(function (l) { bannerList = Array.isArray(l) ? l : []; renderBanners(bannerList); }).catch(function () { bannerList = []; renderBanners([]); });
-        // ---- Pagamento online: CEP -> área de atendimento -> Mercado Pago (valores são recalculados no servidor)
-        var area = null, pay = { areas: [] };
-        function payItems() { return items.filter(function (p) { return qty(p.id) > 0; }); }
-        function payTotals() { var sub = payItems().reduce(function (a, p) { return a + (p.price || 0) * qty(p.id); }, 0); return { sub: sub, taxa: area ? area.taxa : 0 }; }
-        function payRender() {
-            var its = payItems(), bad = its.some(function (p) { return !(p.price > 0); });
-            $("pay-list").innerHTML = its.map(function (p) { return '<li data-id="' + esc(p.id) + '" class="flex items-center justify-between gap-3 px-3 py-2"><span class="min-w-0 flex-1">' + esc(p.name) + '</span><span class="flex items-center border border-slate-300 rounded-lg overflow-hidden shrink-0"><button type="button" data-m="dec" aria-label="Diminuir quantidade" class="w-7 h-7 font-bold text-blue-700 hover:bg-blue-50">−</button><span class="w-7 text-center font-bold">' + qty(p.id) + '</span><button type="button" data-m="inc" aria-label="Aumentar quantidade" class="w-7 h-7 font-bold text-blue-700 hover:bg-blue-50">+</button></span><b class="w-24 text-right shrink-0">' + (p.price > 0 ? brl(p.price * qty(p.id)) : "Consulte") + "</b></li>"; }).join("");
-            var t = payTotals();
-            $("pay-tot").textContent = area ? "Total: " + brl(t.sub + t.taxa) + (t.taxa > 0 ? " (inclui deslocamento " + brl(t.taxa) + ")" : "") + " · " + (parc(t.sub + t.taxa) > 1 ? "cartão em até " + parc(t.sub + t.taxa) + "x" : "cartão à vista") : (t.sub > 0 ? "Subtotal: " + brl(t.sub) : "");
-            $("pay-err").textContent = bad ? 'Itens marcados como "Consulte" não podem ser pagos online. Remova-os ou peça orçamento pelo WhatsApp.' : "";
-            $("pay-go").disabled = bad || !area || !its.length;
-        }
-        $("pay-list").addEventListener("click", function (e) {
-            var b = e.target.closest("[data-m]"), li = e.target.closest("li"); if (!b || !li) return;
-            var id = li.dataset.id; setQty(id, qty(id) + (b.dataset.m === "inc" ? 1 : -1)); render();
-            if (!payItems().length) $("pay-modal").classList.add("hidden"); else payRender();
-        });
-        function payCep() {
-            var c = $("pay-cep").value.replace(/\D/g, ""); area = null; $("pay-area").textContent = ""; payRender();
-            if (c.length !== 8) return;
-            $("pay-area").className = "mt-3 text-sm font-semibold text-slate-500"; $("pay-area").textContent = "Consultando CEP…";
-            fetch("https://viacep.com.br/ws/" + c + "/json/").then(function (r) { return r.json(); }).then(function (v) {
-                var n = function (x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); };
-                if (v.erro) { $("pay-area").className = "mt-3 text-sm font-semibold text-red-600"; $("pay-area").textContent = "CEP não encontrado."; return; }
-                var a = pay.areas.filter(function (x) { return n(x.cidade) === n(v.localidade) && x.uf === v.uf; })[0];
-                if (!a) { $("pay-area").className = "mt-3 text-sm font-semibold text-red-600"; $("pay-area").textContent = "Ainda não atendemos " + v.localidade + "/" + v.uf + " pela loja online. Fale com a M7 pelo WhatsApp."; return; }
-                area = { taxa: Number(a.taxa) || 0 };
-                $("pay-area").className = "mt-3 text-sm font-semibold text-green-700";
-                $("pay-area").textContent = "Atendemos " + a.cidade + (area.taxa > 0 ? " · adicional de deslocamento: " + brl(area.taxa) : " · sem adicional de deslocamento") + (v.logradouro ? " · " + v.logradouro : "");
-                payRender();
-            }).catch(function () { $("pay-area").textContent = "Não foi possível consultar o CEP agora."; });
-        }
-        $("cat-pay").addEventListener("click", function () {
-            fetch(SB_URL + "/rest/v1/areas_atendimento?select=cidade,uf,taxa&ativo=eq.true", H).then(function (r) { return r.ok ? r.json() : []; }).then(function (a) { pay.areas = a; if ($("pay-cep").value) payCep(); }).catch(function () {});
-            $("pay-modal").classList.remove("hidden"); payRender();
-        });
-        $("pay-x").addEventListener("click", function () { $("pay-modal").classList.add("hidden"); });
-        $("pay-cep").addEventListener("input", function () { var d = this.value.replace(/\D/g, "").slice(0, 8); this.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d; payCep(); });
-        $("pay-go").addEventListener("click", function () {
-            var b = $("pay-go"), err = $("pay-err"); err.textContent = ""; b.disabled = true; b.textContent = "Aguarde…";
-            fetch(SB_URL + "/functions/v1/criar-pagamento", { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" },
-                body: JSON.stringify({ cep: $("pay-cep").value, nome: $("pay-nome").value, whatsapp: $("pay-zap").value, numero: $("pay-num").value, complemento: $("pay-comp").value, itens: payItems().map(function (p) { return { id: p.id, qtd: qty(p.id) }; }) }) })
-                .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-                .then(function (x) { if (x.ok && x.j.url) { location.href = x.j.url; return; } err.textContent = x.j.erro || "Não foi possível iniciar o pagamento."; b.disabled = false; b.textContent = "Ir para o pagamento"; })
-                .catch(function () { err.textContent = "Falha de conexão. Tente novamente."; b.disabled = false; b.textContent = "Ir para o pagamento"; });
-        });
-        (function () {
-            var m = new URLSearchParams(location.search).get("pagamento"); if (!m) return;
-            var T = { sucesso: ["Pagamento recebido! A M7 entra em contato pelo WhatsApp para agendar a instalação.", "border-green-500 text-green-800"], pendente: ["Pagamento pendente. Assim que for confirmado, a M7 entra em contato pelo WhatsApp.", "border-amber-500 text-amber-800"], falhou: ["O pagamento não foi concluído. Você pode tentar novamente ou falar com a M7 pelo WhatsApp.", "border-red-500 text-red-700"] }[m]; if (!T) return;
-            var el = $("pay-msg"); el.textContent = T[0]; el.className = "fixed top-24 inset-x-4 z-[70] max-w-xl mx-auto bg-white border-2 rounded-xl shadow-2xl p-4 text-sm font-semibold " + T[1];
-            setTimeout(function () { el.classList.add("hidden"); }, 12000);
-        })();
-
-        Promise.all([
-            fetch(SB_URL + "/rest/v1/produtos?select=id,nome,preco,descricao,fotos,categoria_id,atualizado_em&ativo=eq.true&order=ordem.asc,nome.asc", H).then(function (r) { return r.ok ? r.json() : null; }),
-            fetch(SB_URL + "/rest/v1/categorias?select=id,nome&ativo=eq.true&order=ordem.asc,nome.asc", H).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
-        ])
-            .then(function (res) { cats = Array.isArray(res[1]) ? res[1] : []; return res[0]; })
-            .then(function (rows) {
-                if (!Array.isArray(rows) || !rows.length) return;
-                items = rows.map(function (r) { return { id: r.id, name: r.nome, price: Number(r.preco) || 0, desc: r.descricao, imgs: r.fotos || [], cat: r.categoria_id || null, catName: (cats.filter(function (c) { return c.id === r.categoria_id; })[0] || {}).nome || "" }; });
-                var up = rows.reduce(function (m, r) { return r.atualizado_em > m ? r.atualizado_em : m; }, "");
-                if (up) $("cat-upd").textContent = "Preços atualizados em " + new Date(up).toLocaleDateString("pt-BR") + ".";
-                $("catalogo").classList.remove("hidden");
-                document.querySelectorAll("[data-cat-link]").forEach(function (a) { a.classList.remove("hidden"); a.classList.add(a.classList.contains("mobile-link") ? "block" : "inline"); });
-                render();
-                openFromUrl();
-                if (window.lucide) lucide.createIcons();
-            })
-            .catch(function () {});
-    })();
-    </script>
+    <script defer src="js/equipamentos.js?v=20261214a"></script>
+    <script defer src="js/orcamento.js?v=20261214a"></script>
+    <script defer src="js/base.js?v=20261214a"></script>
+    <script defer src="js/loja.js?v=20261214a"></script>
     <!-- SUGESTÕES / AVISO DE ERROS (abre o WhatsApp com a mensagem pronta; nada é guardado pelo site) -->
     <div id="fb-modal" class="hidden fixed inset-0 z-[75] bg-slate-950/70 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="fb-title">
         <div class="min-h-full flex items-center justify-center p-4"><div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 relative">
@@ -1612,68 +865,11 @@
             <a id="fb-go" href="#" target="_blank" rel="noopener noreferrer" class="mt-1 w-full inline-flex items-center justify-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-slate-950 font-bold py-3 rounded-xl">Enviar pelo WhatsApp</a>
         </div></div>
     </div>
-    <script>
-    (function(){
-        var m=document.getElementById('fb-modal'),t=document.getElementById('fb-tipo'),x=document.getElementById('fb-msg'),g=document.getElementById('fb-go'),er=document.getElementById('fb-err');
-        function upd(){var txt=(x.value||'').trim().slice(0,600);g.href='https://wa.me/5516991780786?text='+encodeURIComponent('Olá Maicon! ['+t.value+'] '+txt+'\n\nPágina: '+location.origin+location.pathname)}
-        document.getElementById('fb-open').addEventListener('click',function(){m.classList.remove('hidden');upd();x.focus()});
-        document.getElementById('fb-x').addEventListener('click',function(){m.classList.add('hidden')});
-        m.addEventListener('click',function(e){if(e.target===m)m.classList.add('hidden')});
-        document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.add('hidden')});
-        t.addEventListener('change',upd);x.addEventListener('input',upd);
-        g.addEventListener('click',function(e){if(!(x.value||'').trim()){e.preventDefault();er.textContent='Escreva uma mensagem antes de enviar.';x.focus()}else{er.textContent=''}});
-    })();
-    </script>
+    <script defer src="js/sugestoes.js?v=20261214a"></script>
     <!-- CONFIGURAÇÃO DO SITE (tudo definido no admin: textos, imagens, ordem e visibilidade das seções, WhatsApp) -->
-    <script>
-    (function(){
-        var U="https://uczeveakoanjboviggkd.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjemV2ZWFrb2FuamJvdmlnZ2tkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MDY1MjMsImV4cCI6MjExMDQ4MjUyM30.5UJAqNFr7DzLRmg_uACyaZH0RK6PL26dqEHR51vAQyc",H={headers:{apikey:K,Authorization:'Bearer '+K}};
-        var R=['catalogo','ti-redes','seguranca','acesso','portoes','equipamentos','como-trabalhamos','orcamento','sobre','localizacao','clientes'];
-        function ok(r){return r.ok?r.json():[]}
-        function safeSrc(u){return /^img\/[A-Za-z0-9._-]{1,120}$/.test(u)||/^https:\/\//i.test(u)}
-        function setT(el,v){if(!el.children.length){el.textContent=v;return}var done=false;for(var n=el.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.nodeValue.trim()){if(!done){n.nodeValue=v;done=true}else n.nodeValue=''}}}
-        function reorder(nodes,idOf,order){var ids=nodes.map(idOf);if(ids.length<2||new Set(ids).size!==ids.length)return;var map={};nodes.forEach(function(n,i){map[ids[i]]=n});var want=order.filter(function(id){return map[id]});ids.forEach(function(id){if(want.indexOf(id)<0)want.push(id)});var marks=nodes.map(function(n){var c=document.createComment('');n.parentNode.insertBefore(c,n);return c});want.forEach(function(id,i){marks[i].parentNode.insertBefore(map[id],marks[i])});marks.forEach(function(c){c.remove()})}
-        Promise.all([fetch(U+'/rest/v1/config_site?select=chave,valor',H).then(ok),fetch(U+'/rest/v1/site_textos?select=chave,valor',H).then(ok)]).then(function(r){
-            var C={},T={};(Array.isArray(r[0])?r[0]:[]).forEach(function(x){C[x.chave]=x.valor});(Array.isArray(r[1])?r[1]:[]).forEach(function(x){T[x.chave]=x.valor});
-            window.M7_CFG=C;window.M7_TXT=T;
-            document.querySelectorAll('[data-t]').forEach(function(el){var v=T[el.getAttribute('data-t')];if(v)setT(el,v)});
-            document.querySelectorAll('[data-img]').forEach(function(el){var u=T['img.'+el.getAttribute('data-img')];if(u&&safeSrc(u))el.setAttribute('src',u)});
-            var ord=String(T['config.ordem_secoes']||'').split(',').map(function(x){return x.trim()}).filter(function(x){return R.indexOf(x)>-1});
-            if(ord.length){
-                reorder([].slice.call(document.querySelectorAll('main > section')).filter(function(s){return R.indexOf(s.id)>-1}),function(s){return s.id},ord);
-                ['header nav','#mobile-menu'].forEach(function(sel){var c=document.querySelector(sel);if(!c)return;reorder([].slice.call(c.querySelectorAll('a[href^="#"]')).filter(function(a){return R.indexOf(a.getAttribute('href').slice(1))>-1}),function(a){return a.getAttribute('href').slice(1)},ord)});
-            }
-            function okHref(u){return /^#[A-Za-z0-9_-]{1,40}$/.test(u)||/^(https?:\/\/|mailto:|tel:)[^\s<>"']{3,300}$/i.test(u)}
-            document.querySelectorAll('[data-href]').forEach(function(el){var u=T['link.'+el.getAttribute('data-href')];if(u&&okHref(u)){el.setAttribute('href',u);if(/^https?:/i.test(u)){el.setAttribute('target','_blank');el.setAttribute('rel','noopener noreferrer')}}});
-            R.forEach(function(id){if(C['secao_'+id]==='false'){var s=document.getElementById(id);if(s)s.style.display='none';document.querySelectorAll('a[href="#'+id+'"]').forEach(function(a){a.style.display='none'})}});
-            var W=String(C.whatsapp||'').replace(/\D/g,'');
-            if(/^\d{10,15}$/.test(W)){function fix(a){var h=a&&a.getAttribute&&a.getAttribute('href')||'',m=/^https:\/\/wa\.me\/\d+(.*)$/.exec(h);if(m&&h!=='https://wa.me/'+W+m[1])a.setAttribute('href','https://wa.me/'+W+m[1])}
-                document.querySelectorAll('a[href^="https://wa.me/"]').forEach(fix);
-                ['click','auxclick','contextmenu','touchstart','focusin','mouseover'].forEach(function(ev){document.addEventListener(ev,function(e){var a=e.target.closest&&e.target.closest('a');if(a)fix(a)},true)})}
-            document.dispatchEvent(new Event('m7config'));
-        }).catch(function(){});
-    })();
-    </script>
+    <script defer src="js/config-site.js?v=20261214a"></script>
     <!-- FAIXA DE CLIENTES (logos cadastrados no admin; sem cadastro, mantém os logos padrão) -->
-    <script>
-    (function(){
-        var U="https://uczeveakoanjboviggkd.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjemV2ZWFrb2FuamJvdmlnZ2tkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MDY1MjMsImV4cCI6MjExMDQ4MjUyM30.5UJAqNFr7DzLRmg_uACyaZH0RK6PL26dqEHR51vAQyc";
-        function safe(u){return /^img\/[A-Za-z0-9._-]{1,120}$/.test(u)||/^https:\/\//i.test(u)}
-        function mk(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
-        fetch(U+'/rest/v1/clientes?select=nome,imagem_url,fundo,link&ativo=eq.true&order=ordem.asc,atualizado_em.asc',{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.ok?r.json():[]}).then(function(rows){
-            var track=document.querySelector('#clientes .cl-track');if(!track||!Array.isArray(rows))return;rows=rows.filter(function(r){return safe(r.imagem_url)});if(!rows.length)return;
-            var reps=Math.max(1,Math.ceil(12/rows.length));track.textContent='';
-            for(var g=0;g<2;g++){var ul=mk('ul','cl-group');if(g)ul.setAttribute('aria-hidden','true');
-                for(var k=0;k<reps;k++)rows.forEach(function(r){
-                    var li=mk('li','cl-tile'+(k?' cl-rep':'')+' flex items-center justify-center h-24 px-5 rounded-xl border shrink-0 '+(r.fundo==='escuro'?'bg-slate-900 border-slate-800':'bg-white border-slate-200'));
-                    var im=mk('img','h-[4.5rem] w-auto max-w-[18rem] object-contain');im.src=r.imagem_url;im.alt=g||k?'':(r.nome||'');im.loading='lazy';im.decoding='async';
-                    var l=(r.link&&/^https?:\/\//i.test(r.link))?r.link:'';
-                    if(l){var a=mk('a');a.href=l;a.target='_blank';a.rel='noopener noreferrer';if(g||k)a.tabIndex=-1;a.appendChild(im);li.appendChild(a)}else li.appendChild(im);
-                    ul.appendChild(li)});
-                track.appendChild(ul)}
-        }).catch(function(){});
-    })();
-    </script>
+    <script defer src="js/clientes.js?v=20261214a"></script>
     <!-- BUSCA NO SITE (tudo roda no navegador; nada digitado é enviado nem inserido como HTML) -->
     <div id="busca" class="hidden fixed inset-0 z-[80] bg-slate-950/80 backdrop-blur-sm p-4 pt-24" role="dialog" aria-modal="true" aria-label="Buscar no site">
         <div class="max-w-xl mx-auto bg-slate-900 border border-cyan-400/30 rounded-2xl shadow-2xl p-4">
@@ -1685,25 +881,6 @@
             <p class="mt-3 text-[11px] font-mono text-slate-500">A busca acontece no seu navegador. Nada do que você digita é enviado.</p>
         </div>
     </div>
-    <script>
-    (function(){
-        var TOP=[['Início','inicio','Visão geral da M7','inicio home principal'],['TI & Redes','ti-redes','Suporte, redes, Wi-Fi, manutenção','ti redes wifi wi-fi roteador switch suporte computador notebook manutencao cabeamento rack servidor remoto'],['Catálogo de preços','catalogo','Produtos com preço e pagamento online','catalogo precos produtos comprar pagar parcelar'],['Segurança eletrônica','seguranca','Câmeras, alarmes e cercas','seguranca cameras cftv alarme cerca eletrica concertina sensor monitoramento'],['Controle de acesso','acesso','Interfone facial e fechadura','controle acesso interfone facial fechadura eletroima xpe fe 20150'],['Portões automáticos','portoes','Motores e cancelas','portao motor basculante deslizante pivotante cancela automatizar'],['Equipamentos Intelbras','equipamentos','Câmeras IP, NVD, racks, software','equipamentos intelbras nvd rack camera ip multi hd mibo simplay software'],['Solicitar orçamento','orcamento','Peça um orçamento pelo WhatsApp','orcamento cotar whatsapp pedido preco'],['Sobre a M7','sobre','Quem somos','sobre empresa maicon souza experiencia cnpj nota fiscal'],['Localização','localizacao','Endereço e mapa','localizacao endereco mapa ribeirao preto contato'],['Clientes','clientes','Quem já atendemos','clientes atendidos']];
-        var box=document.getElementById('busca'),inp=document.getElementById('busca-q'),out=document.getElementById('busca-r'),btn=document.getElementById('busca-btn');
-        function n(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
-        function pool(){var p=[];TOP.forEach(function(t){var e=document.getElementById(t[1]);if(e&&!e.classList.contains('hidden'))p.push({t:t[0],d:t[2],h:'#'+t[1],k:n(t.join(' '))})});
-            (window.M7_ITEMS||[]).forEach(function(x){p.push({t:x.name,d:'Catálogo'+(x.catName?' · '+x.catName:''),h:'#catalogo',k:n(x.name+' '+x.desc+' '+x.catName)})});
-            if(typeof equipmentsData!=='undefined')equipmentsData.forEach(function(x){p.push({t:unescH(x.title),d:'Equipamento · '+unescH(x.tag),h:'#equipamentos',k:n(x.title+' '+x.description+' '+x.tag+' '+(x.highlights||[]).join(' '))})});return p}
-        function render(){var q=n(inp.value).trim().slice(0,60);out.textContent='';if(!q)return;var tk=q.split(/\s+/),res=pool().filter(function(p){return tk.every(function(w){return p.k.indexOf(w)>-1})}).slice(0,10);
-            if(!res.length){var li=document.createElement('li');li.className='py-3 text-sm text-slate-400';li.textContent='Nada encontrado. Tente outra palavra ou fale com a M7 pelo WhatsApp.';out.appendChild(li);return}
-            res.forEach(function(r){var li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('strong'),s=document.createElement('span');a.href=r.h;a.className='block py-2.5 px-2 rounded-lg hover:bg-white/10 focus:bg-white/10 focus:outline-none';b.className='block text-sm text-white';b.textContent=r.t;s.className='block text-xs text-slate-400';s.textContent=r.d;a.appendChild(b);a.appendChild(s);a.addEventListener('click',close);li.appendChild(a);out.appendChild(li)})}
-        function open(){box.classList.remove('hidden');document.body.style.overflow='hidden';inp.value='';out.textContent='';inp.focus()}
-        function close(){box.classList.add('hidden');document.body.style.overflow='';btn.focus()}
-        btn.addEventListener('click',open);document.getElementById('busca-x').addEventListener('click',close);
-        box.addEventListener('click',function(e){if(e.target===box)close()});
-        inp.addEventListener('input',render);
-        inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=out.querySelector('a');if(a){e.preventDefault();var h=a.getAttribute('href');close();location.hash=h}}});
-        document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.classList.contains('hidden'))close()});
-    })();
-    </script>
+    <script defer src="js/busca.js?v=20261214a"></script>
 </body>
 </html>

@@ -1,0 +1,2 @@
+/* M7 - dados públicos do Supabase (a chave "anon" é pública por natureza; a segurança vem das regras RLS do banco) */
+window.M7_CONF = { url: "https://uczeveakoanjboviggkd.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjemV2ZWFrb2FuamJvdmlnZ2tkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MDY1MjMsImV4cCI6MjExMDQ4MjUyM30.5UJAqNFr7DzLRmg_uACyaZH0RK6PL26dqEHR51vAQyc" };

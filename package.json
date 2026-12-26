@@ -1,0 +1,11 @@
+{
+  "name": "m7-site",
+  "private": true,
+  "description": "Site M7 Tecnologia & Segurança (HTML estático). O Tailwind é compilado para css/tailwind.css.",
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.js -i src/tailwind.input.css -o css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
