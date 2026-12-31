@@ -1,6 +1,6 @@
 /* M7 admin - painel de controle do site */
-/* PREENCHA com os dados do seu projeto (Project Settings → API). A chave anon é pública por natureza. */
-const SB_URL=window.M7_CONF.url,SB_KEY=window.M7_CONF.key;
+/* Endereço e chave do Supabase vêm de js/m7-config.js (um só lugar). A chave "anon" é pública por natureza. */
+const CONF=window.M7_CONF||{},SB_URL=CONF.url,SB_KEY=CONF.key;
 
 const SEC_LIST=[["catalogo","Loja (catálogo)"],["ti-redes","TI & Redes"],["seguranca","Segurança eletrônica"],["acesso","Controle de acesso"],["portoes","Portões automáticos"],["equipamentos","Equipamentos & Soluções Homologadas"],["como-trabalhamos","Como trabalhamos"],["orcamento","Solicitar orçamento"],["sobre","Sobre"],["localizacao","Localização"],["clientes","Clientes que atendemos"]];
 const getOrd=()=>{const sv=(txt["config.ordem_secoes"]||"").split(",").filter(x=>SEC_LIST.some(s=>s[0]===x));return [...sv,...SEC_LIST.map(s=>s[0]).filter(x=>!sv.includes(x))]};
@@ -10,7 +10,12 @@ const $=s=>document.querySelector(s);
 (function(){const s=document.getElementById("tema");let v="auto";try{v=localStorage.getItem("m7-tema")||"auto"}catch(e){}if(v!=="claro"&&v!=="escuro")v="auto";s.value=v;s.addEventListener("change",()=>{const t=s.value;if(t==="auto")document.documentElement.removeAttribute("data-tema");else document.documentElement.dataset.tema=t;try{localStorage.setItem("m7-tema",t)}catch(e){}})})();
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let sb=null,user=null,lastDim={w:0,h:0},fitMode="contain",eqs=[],cls=[],clImg=null,pvMode="card",txt={},advid=null,edE={secao:"equipamentos",categoria:"Segurança",tag:"",titulo:"",descricao:"",destaques:"",imagens:[],quote_label:"",ordem:"",ativo:true},rows=[],cats=[],areas=[],peds=[],ads=[],cfg={},adImg=null,OPEN=new Set(["prod","ped"]),PEDN=100,ed={fotos:[]},note="";
-try{sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){}
+let diag="";
+try{
+  if(!window.supabase)diag="A biblioteca do Supabase não carregou. Envie a pasta js/vendor para o GitHub e recarregue a página com Ctrl+F5.";
+  else if(!SB_URL||!SB_KEY)diag="O arquivo js/m7-config.js não foi encontrado ou está sem o endereço e a chave do Supabase. Envie a pasta js para o GitHub.";
+  else sb=supabase.createClient(SB_URL,SB_KEY)
+}catch(e){diag="Erro ao iniciar o Supabase: "+e.message}
 const flash=t=>{const n=$("#nt");if(n)n.textContent=t};
 const grab=()=>{const g=i=>$(i)?$(i).value:"";ed.nome=g("#fn");ed.preco=g("#fp");ed.ordem=g("#fo");ed.categoria_id=g("#fc")||null;ed.descricao=g("#fd");if($("#fa"))ed.ativo=$("#fa").checked};
 async function load(){const r=await sb.from("produtos").select("*").order("ordem").order("nome");if(r.error)note="Erro ao carregar: "+r.error.message;rows=r.data||[];const c=await sb.from("categorias").select("*").order("ordem").order("nome");if(c.error)note="Erro ao carregar divisões: "+c.error.message;cats=c.data||[];const ar=await sb.from("areas_atendimento").select("*").order("cidade");areas=ar.data||[];const pe=await sb.from("pedidos").select("*").order("criado_em",{ascending:false}).limit(PEDN);peds=pe.data||[];const an=await sb.from("anuncios").select("*").order("ordem").order("atualizado_em");ads=an.data||[];const cf=await sb.from("config_site").select("*");cfg={};(cf.data||[]).forEach(x=>cfg[x.chave]=x.valor);const eqr=await sb.from("equipamentos").select("*").order("secao").order("ordem").order("titulo");eqs=eqr.data||[];const cl=await sb.from("clientes").select("*").order("ordem").order("nome");cls=cl.data||[];const tr=await sb.from("site_textos").select("*");txt={};(tr.data||[]).forEach(x=>txt[x.chave]=x.valor)}
@@ -27,7 +32,7 @@ function renderPrev(){const box=$("#pv");if(!box)return;const nome=($("#fn")?$("
 function view(){
   const op=k=>OPEN.has(k)?" open":"";
   const a=$("#app");
-  if(!sb){a.innerHTML='<div class="box"><h2>Configuração pendente</h2><p class="mu">Preencha SB_URL e SB_KEY no início do arquivo admin-m7.html.</p></div>';return}
+  if(!sb){a.innerHTML=`<div class="box"><h2>Não foi possível conectar</h2><p class="mu">${esc(diag||"Falha ao iniciar a conexão com o Supabase.")}</p><p class="mu">Se continuar, aperte F12, abra a aba Console e envie a mensagem em vermelho.</p></div>`;return}
   if(!user){a.innerHTML=`<div class="box"><div class="logo">&lt;M7/&gt; Admin</div><input id="em" type="email" placeholder="E-mail" autocomplete="username"><input id="pw" type="password" placeholder="Senha" autocomplete="current-password"><p class="er">${esc(note)}</p><button class="pri" id="lg">Entrar</button></div>`;return}
   a.innerHTML=`<div class="top"><span class="logo">&lt;M7/&gt; Admin</span><button id="out">Sair</button></div><div id="nt">${esc(note)}</div>
   <details data-sec="links"${op("links")}><summary>Links do rodapé (${LK.length})</summary>
@@ -161,7 +166,7 @@ const _view=view;view=function(){_view();if(user&&$("#pq"))filtraPed();if(user)r
 $("#app").addEventListener("input",e=>{if(["fn","fp","fd"].includes(e.target.id))renderPrev();const q=e.target.dataset&&e.target.dataset.q;if(!q)return;if(q==="ped"){filtraPed();return}const v=e.target.value.toLowerCase().trim();document.querySelectorAll('[data-qg="'+q+'"] .it').forEach(el=>{el.hidden=!!v&&!(el.dataset.s||"").includes(v)})});
 $("#app").addEventListener("click",async e=>{
   const t=e.target,id=t.closest("[data-id]")&&t.closest("[data-id]").dataset.id;
-  if(t.id==="lg"){const r=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});if(r.error){note="E-mail ou senha incorretos.";view();return}user=r.data.user;note="";await load();view();return}
+  if(t.id==="lg"){const r=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});if(r.error){note=/api key|apikey|jwt/i.test(r.error.message||"")?"A chave do Supabase foi recusada. Confira o arquivo js/m7-config.js.":"E-mail ou senha incorretos.";view();return}user=r.data.user;note="";await load();view();return}
   if(t.hasAttribute("data-ph")){const r=await sb.from("config_site").upsert({chave:"anuncios_altura",valor:t.dataset.ph,atualizado_em:new Date().toISOString()});if(r.error){flash("Erro: "+r.error.message);return}await load();note="Altura salva ✓";view();return}
   const grabE=()=>{edE.secao=$("#eq-sec").value;edE.categoria=$("#eq-cat").value;edE.tag=$("#eq-tag").value;edE.titulo=$("#eq-tit").value;edE.descricao=$("#eq-desc").value;edE.destaques=$("#eq-dest").value;edE.quote_label=$("#eq-ql").value;edE.ordem=$("#eq-ord").value;edE.ativo=$("#eq-at").checked};
   if(t.id==="eq-addurl"){grabE();const u=($("#eq-url").value||"").trim();if(!okImg(u)){flash("Use img/nome-do-arquivo.webp ou um endereço https://");return}if(edE.imagens.length>=8){flash("No máximo 8 imagens.");return}edE.imagens.push(u);view();return}

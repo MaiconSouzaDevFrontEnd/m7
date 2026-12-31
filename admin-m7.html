@@ -39,7 +39,8 @@ button{font:inherit;cursor:pointer;padding:10px 14px;border-radius:10px;border:1
 <body>
 <label class="temapill">Tema <select id="tema" aria-label="Tema do painel"><option value="auto">Automático</option><option value="claro">Claro</option><option value="escuro">Escuro</option></select></label>
 <div class="wrap" id="app"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/vendor/supabase.js?v=2.45.4"></script>
+<script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script defer src="js/m7-config.js?v=20261214a"></script>
 <script defer src="js/admin-manifest.js?v=20261214a"></script>
 <script defer src="js/admin.js?v=20261214a"></script>
