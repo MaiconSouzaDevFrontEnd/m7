@@ -101,6 +101,7 @@
         <div id="mobile-menu" class="hidden lg:hidden bg-slate-950 border-b border-white/10 px-4 pt-2 pb-6 space-y-1.5 shadow-2xl">
             <a data-t="menu.m.inicio" href="#inicio" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Início</a>
             <a data-t="menu.m.catalogo" href="#catalogo" data-cat-link class="mobile-link hidden block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Catálogo de Preços</a>
+            <a href="#servicos" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Serviços</a>
             <a data-t="menu.m.ti-redes" href="#ti-redes" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">TI & Redes</a>
             <a data-t="menu.m.seguranca" href="#seguranca" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Segurança Eletrônica</a>
             <a data-t="menu.m.acesso" href="#acesso" class="mobile-link block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-300">Controle de Acesso</a>
@@ -119,39 +120,6 @@
             </div>
         </div>
     </header>
-
-    <!-- ANÚNCIOS (abaixo da barra de navegação) -->
-    <div id="anuncios" class="pt-20 bg-[#0b1220]">
-        <div id="ad-box" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-            <section aria-label="Publicidade" id="ad-slot" class="ad-box-h relative rounded-2xl overflow-hidden border border-cyan-400/20 bg-slate-900/70 shadow-lg shadow-cyan-500/5">
-                <div id="ad-track">
-                    <div class="ad-slide is-active" role="group" aria-label="Anúncio 1">
-                        <div class="flex items-center justify-between gap-3 h-full px-4 sm:px-8 pb-4">
-                            <div class="min-w-0"><p class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Espaço publicitário</p>
-                                <p class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">Anuncie aqui</p>
-                                <p class="hidden sm:block text-slate-300 text-sm mt-1">Divulgue sua marca para quem busca tecnologia e segurança em Ribeirão Preto.</p></div>
-                            <a href="https://wa.me/5516991780786?text=Ol%C3%A1%20Maicon!%20Tenho%20interesse%20em%20anunciar%20no%20site%20da%20M7." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl shadow-md transition-all"><i data-lucide="megaphone" class="w-4 h-4"></i><span>Quero anunciar</span></a>
-                        </div>
-                    </div>
-                    <div class="ad-slide" role="group" aria-label="Anúncio 2">
-                        <div class="flex items-center justify-between gap-3 h-full px-4 sm:px-8 pb-4">
-                            <div class="min-w-0"><p class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Espaço publicitário</p>
-                                <p class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">Sua marca em destaque</p>
-                                <p class="hidden sm:block text-slate-300 text-sm mt-1">Banners que passam suavemente no topo do site. Fale com a M7 e reserve seu espaço.</p></div>
-                            <a href="https://wa.me/5516991780786?text=Ol%C3%A1%20Maicon!%20Tenho%20interesse%20em%20anunciar%20no%20site%20da%20M7." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl shadow-md transition-all"><i data-lucide="megaphone" class="w-4 h-4"></i><span>Quero anunciar</span></a>
-                        </div>
-                    </div>
-                    <!-- ANÚNCIO COM IMAGEM (copie este bloco; imagem ideal 1200x160 px):
-                    <a class="ad-slide" href="https://site-do-anunciante.com.br" target="_blank" rel="sponsored noopener noreferrer" aria-label="Anúncio: Nome do anunciante">
-                        <img src="img/anuncios/nome-do-anunciante.webp" alt="Nome do anunciante" width="1200" height="160" loading="lazy" decoding="async" class="w-full h-full object-cover">
-                    </a> -->
-                </div>
-                <span class="absolute top-2 right-3 z-10 text-[9px] font-mono uppercase tracking-widest text-slate-400 pointer-events-none">Publicidade</span>
-                <div id="ad-dots" class="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-2 py-1 rounded-full bg-slate-950/50"></div>
-            </section>
-        </div>
-        <script defer src="js/anuncios.js?v=20261214a"></script>
-    </div>
 
     <main>
         <!-- HERO -->
@@ -192,28 +160,57 @@
         </section>
 
 
-        <!-- LOJA / CATÁLOGO (lê do Supabase; fica oculto se não houver produtos) -->
-        <section id="catalogo" class="hidden py-14 sm:py-16 bg-slate-50 border-t border-slate-200/70">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
-                    <div class="max-w-2xl">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3"><i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i><span>Loja M7</span></div>
-                        <h2 data-t="catalogo.titulo" class="font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900 leading-tight">Compre online, com instalação</h2>
-                        <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">Monte seu carrinho, pague pelo Mercado Pago e a M7 agenda a instalação. Os valores podem variar toda semana. <span id="cat-upd" class="font-semibold text-slate-700"></span></p>
+        <!-- MAPA DE SERVIÇOS: TI -> Segurança Eletrônica -->
+        <style>
+            #inicio{padding-top:7.5rem;padding-bottom:3rem}
+            #servicos{background:#0b1220;color:#e2e8f0;padding:3rem 1rem 4rem;scroll-margin-top:5rem}
+            .m7s{max-width:68rem;margin:0 auto}
+            .m7s h2{color:#fff;font:800 clamp(1.6rem,4vw,2.4rem)/1.15 'Plus Jakarta Sans',sans-serif;margin:0 0 .5rem}
+            .m7s>p{color:#cbd5e1;max-width:36rem;margin:0 0 2rem}
+            .m7s-mapa{display:grid;gap:0}
+            .m7s h3{color:#fff;font-weight:800;font-size:1.25rem;margin:0 0 .75rem}
+            .m7s ul{list-style:none;margin:0;padding:0 0 0 1.5rem}
+            .m7s li{position:relative;padding:.3rem 0}
+            .m7s li::before{content:"";position:absolute;left:-1.5rem;top:0;bottom:0;border-left:2px solid #22d3ee}
+            .m7s li:last-child::before{bottom:50%}
+            .m7s li::after{content:"";position:absolute;left:-1.5rem;top:50%;width:1.5rem;border-top:2px solid #22d3ee}
+            .m7s li a{display:flex;gap:.85rem;align-items:center;padding:.8rem 1rem;border:1px solid #24304a;border-radius:.75rem;background:#131c2e}
+            .m7s li a:hover,.m7s li a:focus-visible{border-color:#22d3ee;outline:none}
+            .m7s li svg{flex:none;width:1.4rem;height:1.4rem;color:#22d3ee}
+            .m7s strong{display:block;color:#fff}
+            .m7s small{display:block;color:#94a3b8;font-size:.85rem}
+            .m7s-elo{padding:1.25rem 0;color:#67e8f9;font-weight:700;text-align:center}
+            @media(min-width:900px){
+                .m7s-mapa{grid-template-columns:1fr 11rem 1fr;align-items:start}
+                .m7s-elo{align-self:center;position:relative;padding:0 .75rem}
+                .m7s-elo::after{content:"";display:block;height:2px;background:#22d3ee;margin:.75rem -.75rem 0}
+            }
+        </style>
+        <section id="servicos" aria-labelledby="servicos-titulo">
+            <div class="m7s">
+                <h2 id="servicos-titulo">Nossos serviços: da TI à segurança eletrônica</h2>
+                <p>Escolha o que você precisa para ver os detalhes e pedir orçamento.</p>
+                <div class="m7s-mapa">
+                    <div>
+                        <h3>TI e redes</h3>
+                        <ul>
+                        <li><a href="#card-redes"><i data-lucide="network" aria-hidden="true"></i><span><strong>Redes e cabeamento</strong><small>Roteadores, switches, racks e Wi-Fi corporativo</small></span></a></li>
+                        <li><a href="#ti-redes"><i data-lucide="monitor-cog" aria-hidden="true"></i><span><strong>Suporte e manutenção</strong><small>PCs e notebooks, upgrade, formatação, remoto ou no local</small></span></a></li>
+                        <li><a href="#card-empresas"><i data-lucide="server" aria-hidden="true"></i><span><strong>TI para pequenas empresas</strong><small>Servidor de arquivos, backup e impressoras em rede</small></span></a></li>
+                        </ul>
                     </div>
-                    <ul class="flex flex-wrap gap-2 text-xs font-semibold text-slate-700"><li class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-full px-3 py-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-blue-600"></i>Pagamento seguro Mercado Pago</li><li class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-full px-3 py-1.5"><i data-lucide="credit-card" class="w-3.5 h-3.5 text-blue-600"></i>Cartão parcelado, Pix e boleto</li><li class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-full px-3 py-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-600"></i>Instalação em Ribeirão Preto e região</li></ul>
-                </div>
-                <div id="cat-banners" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6"></div>
-                <div class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 mb-5 flex flex-col gap-3">
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <input id="cat-q" type="search" maxlength="60" autocomplete="off" placeholder="Buscar na loja (ex.: motor, câmera, controle)" aria-label="Buscar na loja" class="flex-1 min-w-0 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
-                        <select id="cat-sort" aria-label="Ordenar produtos" class="border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white"><option value="rel">Relevância</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="az">Nome (A–Z)</option></select>
+                    <p class="m7s-elo">A rede que conecta sua empresa também conecta sua segurança</p>
+                    <div>
+                        <h3>Segurança eletrônica</h3>
+                        <ul>
+                        <li><a href="#seguranca"><i data-lucide="cctv" aria-hidden="true"></i><span><strong>Câmeras IP e CFTV</strong><small>DVR, NVR e acesso pelo celular</small></span></a></li>
+                        <li><a href="#acesso"><i data-lucide="scan-face" aria-hidden="true"></i><span><strong>Controle de acesso</strong><small>Interfone facial e fechadura eletroímã</small></span></a></li>
+                        <li><a href="#seguranca"><i data-lucide="siren" aria-hidden="true"></i><span><strong>Alarmes</strong><small>Centrais, sensores de presença e magnéticos</small></span></a></li>
+                        <li><a href="#portoes"><i data-lucide="door-open" aria-hidden="true"></i><span><strong>Portões automáticos</strong><small>Motores basculantes, deslizantes, pivotantes e cancelas</small></span></a></li>
+                        <li><a href="#seguranca"><i data-lucide="zap" aria-hidden="true"></i><span><strong>Cercas elétricas e concertinas</strong><small>Proteção do perímetro</small></span></a></li>
+                        </ul>
                     </div>
-                    <div id="cat-groups" class="hidden flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Departamentos da loja"></div>
-                    <div id="cat-chips" class="hidden flex flex-wrap gap-2" role="group" aria-label="Divisões da loja"></div>
                 </div>
-                <p id="cat-count" class="text-sm text-slate-500 mb-4" aria-live="polite"></p>
-                <div id="cat-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-5"></div>
             </div>
         </section>
 
@@ -452,7 +449,66 @@
 
         <!-- BANNER: SOLUÇÕES E PROJETOS INTELBRAS -->
         <div class="py-8 px-4 sm:px-6 bg-slate-50 border-t border-slate-200/70">
-            <section aria-label="Soluções e projetos Intelbras" class="relative max-w-5xl mx-auto rounded-2xl overflow-hidden border border-slate-800 shadow-xl bg-slate-950 h-48 sm:h-60 lg:h-72">
+<!-- ANÚNCIOS (abaixo da barra de navegação) -->
+    <div id="anuncios" class="bg-[#0b1220]" style="padding:1.5rem 0">
+        <div id="ad-box" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+            <section aria-label="Publicidade" id="ad-slot" class="ad-box-h relative rounded-2xl overflow-hidden border border-cyan-400/20 bg-slate-900/70 shadow-lg shadow-cyan-500/5">
+                <div id="ad-track">
+                    <div class="ad-slide is-active" role="group" aria-label="Anúncio 1">
+                        <div class="flex items-center justify-between gap-3 h-full px-4 sm:px-8 pb-4">
+                            <div class="min-w-0"><p class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Espaço publicitário</p>
+                                <p class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">Anuncie aqui</p>
+                                <p class="hidden sm:block text-slate-300 text-sm mt-1">Divulgue sua marca para quem busca tecnologia e segurança em Ribeirão Preto.</p></div>
+                            <a href="https://wa.me/5516991780786?text=Ol%C3%A1%20Maicon!%20Tenho%20interesse%20em%20anunciar%20no%20site%20da%20M7." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl shadow-md transition-all"><i data-lucide="megaphone" class="w-4 h-4"></i><span>Quero anunciar</span></a>
+                        </div>
+                    </div>
+                    <div class="ad-slide" role="group" aria-label="Anúncio 2">
+                        <div class="flex items-center justify-between gap-3 h-full px-4 sm:px-8 pb-4">
+                            <div class="min-w-0"><p class="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Espaço publicitário</p>
+                                <p class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">Sua marca em destaque</p>
+                                <p class="hidden sm:block text-slate-300 text-sm mt-1">Banners que passam suavemente no topo do site. Fale com a M7 e reserve seu espaço.</p></div>
+                            <a href="https://wa.me/5516991780786?text=Ol%C3%A1%20Maicon!%20Tenho%20interesse%20em%20anunciar%20no%20site%20da%20M7." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 bg-whatsapp-500 hover:bg-whatsapp-600 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl shadow-md transition-all"><i data-lucide="megaphone" class="w-4 h-4"></i><span>Quero anunciar</span></a>
+                        </div>
+                    </div>
+                    <!-- ANÚNCIO COM IMAGEM (copie este bloco; imagem ideal 1200x160 px):
+                    <a class="ad-slide" href="https://site-do-anunciante.com.br" target="_blank" rel="sponsored noopener noreferrer" aria-label="Anúncio: Nome do anunciante">
+                        <img src="img/anuncios/nome-do-anunciante.webp" alt="Nome do anunciante" width="1200" height="160" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                    </a> -->
+                </div>
+                <span class="absolute top-2 right-3 z-10 text-[9px] font-mono uppercase tracking-widest text-slate-400 pointer-events-none">Publicidade</span>
+                <div id="ad-dots" class="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-2 py-1 rounded-full bg-slate-950/50"></div>
+            </section>
+        </div>
+        <script defer src="js/anuncios.js?v=20261214a"></script>
+    </div>
+
+    
+        <!-- LOJA / CATÁLOGO (lê do Supabase; fica oculto se não houver produtos) -->
+        <section id="catalogo" class="hidden py-14 sm:py-16 bg-slate-50 border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-blue-600 text-xs font-bold uppercase tracking-wider mb-3"><i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i><span>Loja M7</span></div>
+                        <h2 data-t="catalogo.titulo" class="font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900 leading-tight">Compre online, com instalação</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">Monte seu carrinho, pague pelo Mercado Pago e a M7 agenda a instalação. Os valores podem variar toda semana. <span id="cat-upd" class="font-semibold text-slate-700"></span></p>
+                    </div>
+                    <ul class="flex flex-wrap gap-2 text-xs font-semibold text-slate-700"><li class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-full px-3 py-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-blue-600"></i>Pagamento seguro Mercado Pago</li><li class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-full px-3 py-1.5"><i data-lucide="credit-card" class="w-3.5 h-3.5 text-blue-600"></i>Cartão parcelado, Pix e boleto</li><li class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-full px-3 py-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-600"></i>Instalação em Ribeirão Preto e região</li></ul>
+                </div>
+                <div id="cat-banners" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6"></div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 mb-5 flex flex-col gap-3">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input id="cat-q" type="search" maxlength="60" autocomplete="off" placeholder="Buscar na loja (ex.: motor, câmera, controle)" aria-label="Buscar na loja" class="flex-1 min-w-0 border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                        <select id="cat-sort" aria-label="Ordenar produtos" class="border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white"><option value="rel">Relevância</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="az">Nome (A–Z)</option></select>
+                    </div>
+                    <div id="cat-groups" class="hidden flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Departamentos da loja"></div>
+                    <div id="cat-chips" class="hidden flex flex-wrap gap-2" role="group" aria-label="Divisões da loja"></div>
+                </div>
+                <p id="cat-count" class="text-sm text-slate-500 mb-4" aria-live="polite"></p>
+                <div id="cat-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-5"></div>
+            </div>
+        </section>
+
+                    <section aria-label="Soluções e projetos Intelbras" class="relative max-w-5xl mx-auto rounded-2xl overflow-hidden border border-slate-800 shadow-xl bg-slate-950 h-48 sm:h-60 lg:h-72">
                 <img src="img/banner-do-seu-jeito.webp" alt="Terminal facial, central e câmera Intelbras em um corredor de acesso, com duas pessoas caminhando" width="1600" height="584" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-[65%_center] sm:object-center">
                 <div class="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/20 to-transparent pointer-events-none"></div>
                 <h2 class="absolute top-4 left-4 sm:top-6 sm:left-8 max-w-[11rem] sm:max-w-xs font-display font-extrabold text-xl sm:text-3xl text-white leading-tight drop-shadow">Para o ritmo do seu negócio</h2>
