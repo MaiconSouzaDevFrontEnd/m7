@@ -258,19 +258,42 @@
                 payRender();
             }).catch(function () { $("pay-area").textContent = "Não foi possível consultar o CEP agora."; });
         }
+        // CAPTCHA (Cloudflare Turnstile): só aparece se a Site Key estiver em js/m7-config.js
+        var TS_KEY = window.M7_CONF.turnstile || "", tsId = null;
+        function tsRender() {
+            if (!TS_KEY || tsId !== null || !window.turnstile) return;
+            var box = document.createElement("div"); box.className = "mt-3";
+            $("pay-go").parentNode.insertBefore(box, $("pay-go"));
+            tsId = window.turnstile.render(box, { sitekey: TS_KEY, language: "pt-br", size: "flexible" });
+        }
+        function tsLoad() {
+            if (!TS_KEY) return;
+            if (window.turnstile) { tsRender(); return; }
+            if (document.getElementById("ts-api")) return;
+            var s = document.createElement("script"); s.id = "ts-api";
+            s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+            s.onload = tsRender;
+            s.onerror = function () { s.remove(); $("pay-err").textContent = "Não foi possível carregar a verificação de segurança. Feche e abra o pagamento novamente."; };
+            document.head.appendChild(s);
+        }
+        function tsToken() { return tsId !== null ? window.turnstile.getResponse(tsId) || "" : ""; }
+        function tsReset() { if (tsId !== null) window.turnstile.reset(tsId); }
         $("cat-pay").addEventListener("click", function () {
             fetch(SB_URL + "/rest/v1/areas_atendimento?select=cidade,uf,taxa&ativo=eq.true", H).then(function (r) { return r.ok ? r.json() : []; }).then(function (a) { pay.areas = a; if ($("pay-cep").value) payCep(); }).catch(function () {});
-            $("pay-modal").classList.remove("hidden"); payRender();
+            $("pay-modal").classList.remove("hidden"); payRender(); tsLoad();
         });
         $("pay-x").addEventListener("click", function () { $("pay-modal").classList.add("hidden"); });
         $("pay-cep").addEventListener("input", function () { var d = this.value.replace(/\D/g, "").slice(0, 8); this.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d; payCep(); });
         $("pay-go").addEventListener("click", function () {
-            var b = $("pay-go"), err = $("pay-err"); err.textContent = ""; b.disabled = true; b.textContent = "Aguarde…";
+            var b = $("pay-go"), err = $("pay-err"); err.textContent = "";
+            var captcha = tsToken();
+            if (TS_KEY && !captcha) { err.textContent = "Aguarde ou conclua a verificação de segurança e tente novamente."; tsLoad(); return; }
+            b.disabled = true; b.textContent = "Aguarde…";
             fetch(SB_URL + "/functions/v1/criar-pagamento", { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" },
-                body: JSON.stringify({ cep: $("pay-cep").value, nome: $("pay-nome").value, whatsapp: $("pay-zap").value, numero: $("pay-num").value, complemento: $("pay-comp").value, itens: payItems().map(function (p) { return { id: p.id, qtd: qty(p.id) }; }) }) })
+                body: JSON.stringify({ cep: $("pay-cep").value, nome: $("pay-nome").value, whatsapp: $("pay-zap").value, captcha: captcha, numero: $("pay-num").value, complemento: $("pay-comp").value, itens: payItems().map(function (p) { return { id: p.id, qtd: qty(p.id) }; }) }) })
                 .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-                .then(function (x) { if (x.ok && x.j.url) { location.href = x.j.url; return; } err.textContent = x.j.erro || "Não foi possível iniciar o pagamento."; b.disabled = false; b.textContent = "Ir para o pagamento"; })
-                .catch(function () { err.textContent = "Falha de conexão. Tente novamente."; b.disabled = false; b.textContent = "Ir para o pagamento"; });
+                .then(function (x) { if (x.ok && x.j.url) { location.href = x.j.url; return; } tsReset(); err.textContent = x.j.erro || "Não foi possível iniciar o pagamento."; b.disabled = false; b.textContent = "Ir para o pagamento"; })
+                .catch(function () { tsReset(); err.textContent = "Falha de conexão. Tente novamente."; b.disabled = false; b.textContent = "Ir para o pagamento"; });
         });
         (function () {
             var m = new URLSearchParams(location.search).get("pagamento"); if (!m) return;
